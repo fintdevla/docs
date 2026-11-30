@@ -10,7 +10,7 @@ Tres instituciones con necesidades distintas. Cada una arma su recorrido con los
 El jardín abre la inscripción a las salas de 3, 4 y 5 para el ciclo 2027. Quiere los datos del nene o la nena y de quien lo retira, cobrar la matrícula de $180.000 y nada más. La sala de 3 tiene solo dos lugares.
 
 <Frame>
-  <img src="/docs/images/inscripciones/girasoles-recorrido.png" alt="Recorrido del Jardín Los Girasoles: Inicio con portada, Formulario Datos de inscripción, Cobrar Matrícula 2027 — Nivel Inicial y final Inscripto" />
+  <img src="/docs/images/inscripciones/girasoles-recorrido-hd.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Recorrido del Jardín Los Girasoles: Inicio con portada, Formulario Datos de inscripción, Cobrar Matrícula 2027 — Nivel Inicial y final Inscripto" />
 </Frame>
 
 | Bloque | Qué hace y por qué |
@@ -33,7 +33,7 @@ Este modelo te sirve si todas las familias siguen el mismo camino y lo único qu
 El colegio admite alumnos para primaria y secundaria. En primaria inscribe directo; en secundaria pide documentación y hace una entrevista antes de confirmar la vacante. Los hermanos de alumnos del colegio pagan una matrícula menor ($200.000 en vez de $250.000), y a cada inscripto le asigna la cuota de su nivel.
 
 <Frame>
-  <img src="/docs/images/inscripciones/sanmartin-recorrido.png" alt="Recorrido Admisión 2027 del Colegio San Martín: formulario, condición según Nivel con ramas Primaria, Secundaria y En otro caso; primaria asigna la cuota, etiqueta y cobra; secundaria pide documentación, manda un email y espera la aprobación, con ramas Si se aprueba y Si se rechaza" />
+  <img src="/docs/images/inscripciones/sanmartin-recorrido-hd.png" alt="Recorrido Admisión 2027 del Colegio San Martín: formulario, condición según Nivel con ramas Primaria, Secundaria y En otro caso; primaria asigna la cuota, etiqueta y cobra; secundaria pide documentación, manda un email y espera la aprobación, con ramas Si se aprueba y Si se rechaza" />
 </Frame>
 
 El formulario «Solicitud de admisión» tiene tres secciones: Alumno, Responsable y Escolaridad. En Escolaridad, el **Año** cambia según el **Nivel** (son dos preguntas, cada una con «Mostrar solo si…»), el **Turno** se guarda en el campo del alumno «Turno» y «Nombre del hermano» aparece solo si está marcada «¿Tiene hermanos en el colegio?».
@@ -64,8 +64,8 @@ Este modelo te sirve si tenés varios niveles con reglas distintas, precios espe
 
 El instituto inscribe a tres carreras. Enfermería tiene tres vacantes y entrevista; Programación tiene un precio menor para el turno noche; Diseño pide un portfolio. Los menores de 18 tienen que sumar un responsable. Y quien todavía no quiere reservar la vacante puede decirlo.
 
-<Frame>
-  <img src="/docs/images/inscripciones/delsur-recorrido-completo.png" alt="Recorrido Ingreso 2027 del Instituto Superior del Sur: condición ¿Querés reservar la vacante ahora? con Sí, No y En otro caso; en Sí, etiqueta Ingresantes 2027 y condición según Carrera con ramas Enfermería, Programación y Diseño, cada una con sus etiquetas, aprobaciones, cobros y finales; en No, Baja" />
+<Frame caption="Tocá la imagen para verla en grande.">
+  <img src="/docs/images/inscripciones/delsur-recorrido-completo-hd.png" alt="Recorrido Ingreso 2027 del Instituto Superior del Sur: condición ¿Querés reservar la vacante ahora? con Sí, No y En otro caso; en Sí, etiqueta Ingresantes 2027 y condición según Carrera con ramas Enfermería, Programación y Diseño, cada una con sus etiquetas, aprobaciones, cobros y finales; en No, Baja" />
 </Frame>
 
 El formulario «Datos del alumno» usa tres herramientas del formulario a la vez:
@@ -74,14 +74,13 @@ El formulario «Datos del alumno» usa tres herramientas del formulario a la vez
 - La **Carrera** como opción única, con cupo 3 en Enfermería.
 - **Turnos posibles** como varias opciones, que después decide el precio de Programación.
 
-<CardGroup cols={2}>
-  <Frame>
-    <img src="/docs/images/inscripciones/delsur-regla-por-edad.png" alt="Sección Datos del responsable (menores de 18) con la regla se muestra solo si Fecha de nacimiento da una edad menor a 18 años" />
-  </Frame>
-  <Frame>
-    <img src="/docs/images/inscripciones/delsur-cobro-con-casos.png" alt="Cobrar de Programación con un caso: si Turnos posibles incluye Noche, Inscripción Programación 2027 turno noche; en otro caso, Inscripción Programación 2027" />
-  </Frame>
-</CardGroup>
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-regla-por-edad-hd.png" alt="Sección Datos del responsable (menores de 18) con la regla se muestra solo si Fecha de nacimiento da una edad menor a 18 años" />
+</Frame>
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-cobro-con-casos-hd.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Cobrar de Programación con un caso: si Turnos posibles incluye Noche, Inscripción Programación 2027 turno noche; en otro caso, Inscripción Programación 2027" />
+</Frame>
 
 | Rama | Bloques |
 | --- | --- |
@@ -97,7 +96,7 @@ Son tres divisiones una dentro de otra (¿reserva? → carrera → aprobación),
 Para los alumnos que ya cursan, el instituto creó otra inscripción, «Reinscripción 2027», con **Para alumnos existentes** prendido. Cada alumno entra con su documento, confirma sus datos, elige el turno del año que viene y paga la reinscripción. Si responde «No, pido la baja», termina en Baja.
 
 <Frame>
-  <img src="/docs/images/inscripciones/delsur-reinscripcion-recorrido.png" alt="Recorrido Reinscripción 2027: formulario Confirmá tus datos, condición según ¿Continuás en 2027? con No, pido la baja hacia Baja y En otro caso hacia Cobrar Reinscripción 2027 y final Inscripto" />
+  <img src="/docs/images/inscripciones/delsur-reinscripcion-recorrido-hd.png" style={{ maxWidth: '500px', margin: '0 auto' }} alt="Recorrido Reinscripción 2027: formulario Confirmá tus datos, condición según ¿Continuás en 2027? con No, pido la baja hacia Baja y En otro caso hacia Cobrar Reinscripción 2027 y final Inscripto" />
 </Frame>
 
 <Frame>
