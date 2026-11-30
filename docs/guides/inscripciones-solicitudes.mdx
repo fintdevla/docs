@@ -1,0 +1,87 @@
+---
+title: 'Seguir las solicitudes'
+description: 'Mirá en qué etapa está cada familia, aprobá o rechazá, registrá pagos y encontrá lo que la inscripción dejó en la ficha del alumno'
+---
+
+Tocá una inscripción en el listado para ver su detalle. Arriba tenés los contadores: **Iniciaron** (todas las solicitudes que empezaron), **En curso**, **Inscriptos**, **Rechazados** y, si las hay, **Bajas**. Si alguna pregunta tiene cupo, debajo ves cuántos lugares se ocuparon de cada opción, por ejemplo «Sala de 3 · 2 / 2».
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-solicitudes.png" alt="Detalle de la Inscripción 2027 — Nivel Inicial: 8 iniciaron, 2 en curso, 4 inscriptos, 0 rechazados, cupo de Sala de 3 completo y las solicitudes agrupadas en Falta el pago, Inscriptos y No pagaron a tiempo, con el cobro y el estado del pago de cada una" />
+</Frame>
+
+Las solicitudes se agrupan por etapa: **Esperan aprobación**, **Falta el pago**, **Completando el formulario**, **Inscriptos**, **Bajas**, **No pagaron a tiempo** y **Rechazados**. Buscá por nombre o documento, o filtrá por **Etapa**. Las columnas **Cobro** y **Pago** muestran el importe del cobro y si está Pendiente, Pagado o Anulado.
+
+## Ver una solicitud
+
+Tocá una fila para abrir la solicitud. Vas a ver:
+
+- **Información**: cuándo empezó, a qué email van los avisos y el cobro.
+- Las respuestas, agrupadas por formulario. Los archivos se abren desde ahí: un PDF como link y una imagen como miniatura que se amplía al tocarla.
+- **Actividad**: cada paso que dio la solicitud, con los emails que se le mandaron. **Ver email** muestra el aviso tal como le llegó.
+- **Ver ficha del alumno**, para ir a su ficha en Estudiantes.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-solicitud-archivos.png" alt="Solicitud de Valentina Acosta, inscripta, con los datos del responsable, Nivel Secundaria, 1.º año, turno Mañana, y la sección Documentación con el boletín en PDF y la foto del DNI; abajo, la actividad con el email de confirmación" />
+</Frame>
+
+## Aprobar o rechazar
+
+Cuando una solicitud llega a una **Aprobación manual**, queda en **Espera aprobación** y su hoja muestra «Espera tu decisión. Al decidir le avisamos al alumno por email.». Revisá las respuestas y los archivos, y tocá **Aprobar** o **Rechazar**. La solicitud sigue por la rama que corresponde: por ejemplo, si se aprueba, se genera el cobro de la matrícula; si se rechaza, termina en Rechazado y la familia recibe el aviso.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-solicitud-aprobar.png" alt="Solicitud de Camila Herrera en Espera aprobación con el mensaje Espera tu decisión y los botones Aprobar y Rechazar" />
+</Frame>
+
+## Los pagos
+
+El cobro de un bloque **Cobrar** es una orden de pago a nombre del alumno, que también ves en [Órdenes](/docs/guides/ordenes-gestionar). Se paga de dos maneras, y las dos hacen avanzar la solicitud:
+
+- La familia toca **Pagar** desde su seguimiento o desde su portal.
+- Registrás el pago a mano sobre la orden, por ejemplo si te pagaron por transferencia o en efectivo. Ver [Pagos](/docs/guides/pagos).
+
+Cuando el cobro tiene vencimiento y la familia eligió una opción con cupo, si no paga a tiempo la solicitud pasa a **Venció el pago**: el cobro queda **Anulado**, el lugar se libera y en la actividad aparece «No pagó a tiempo: se anuló el cobro y se liberó su lugar». La solicitud se mueve al grupo **No pagaron a tiempo**. Si la familia quiere seguir, se anota de nuevo desde el link.
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-solicitud-vencida.png" alt="Solicitud de Camila Ruiz en Venció el pago, con la actividad No pagó a tiempo: se anuló el cobro y se liberó su lugar, el email de falta de pago, el cobro de 85.000 pesos y la aprobación" />
+</Frame>
+
+## Qué queda en la ficha del alumno
+
+En una inscripción para alumnos nuevos, el alumno aparece en Estudiantes con su responsable cuando la familia envía el primer formulario.
+
+A medida que la solicitud pasa por los bloques, la ficha suma:
+
+- Las [etiquetas](/docs/guides/configuracion-etiquetas) de cada **Agregar etiqueta**.
+- Los ítems de cada **Asignar ítem**, como la cuota del año.
+- La orden del cobro y, cuando se paga, el pago.
+- Las respuestas que guardaste en un campo del alumno, como «Turno», cuando queda inscripto.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-alumno-inscripto.png" alt="Ficha de Mateo Fernández con las etiquetas Primaria 2027 y Hermanos, el campo Turno en Tarde y la Matrícula 2027 — hermanos en sus ítems" />
+</Frame>
+
+## Las cuotas y las liquidaciones
+
+Un ítem asignado con **Asignar ítem** entra en las próximas [liquidaciones](/docs/guides/liquidaciones-crear-revisar), como cualquier cuota. Si ya tenés una liquidación en borrador para ese período, el alumno se suma a ella en el momento en que se le asigna el ítem, sin que tengas que volver a armarla. La matrícula que se cobró en la inscripción no se vuelve a liquidar.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-liquidacion-borrador.png" alt="Liquidación Cuotas marzo 2027 en borrador con cinco alumnos inscriptos: tres con la cuota de primaria de 95.000 pesos y dos con la de secundaria de 120.000 pesos" />
+</Frame>
+
+<Tip>
+  El ítem se asigna cuando la solicitud pasa por el bloque. Si querés que la cuota solo la tengan quienes pagaron la matrícula, poné **Asignar ítem** después de **Cobrar** en el recorrido.
+</Tip>
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Lo que ve la familia" icon="mobile-screen" href="/docs/guides/inscripciones-familias">
+    El seguimiento y los avisos
+  </Card>
+  <Card title="Gestionar órdenes" icon="file-invoice" href="/docs/guides/ordenes-gestionar">
+    Pagos y detalle de cada orden
+  </Card>
+  <Card title="Liquidaciones" icon="layer-group" href="/docs/guides/liquidaciones-crear-revisar">
+    Armar y revisar las cuotas del mes
+  </Card>
+</CardGroup>
