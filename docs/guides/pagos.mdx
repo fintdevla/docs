@@ -58,7 +58,7 @@ También podés filtrar por:
     El pago quedó acreditado. Es el estado habitual de un cobro confirmado.
   </Card>
   <Card title="Reembolsado" icon="rotate-left">
-    El procesador devolvió el pago completo.
+    Se devolvió el pago completo, desde Fint o desde el procesador.
   </Card>
   <Card title="Contracargo" icon="exclamation-triangle">
     El pagador desconoció el cobro ante su tarjeta.
@@ -77,6 +77,8 @@ Al hacer clic en una fila se abre el detalle. La información cambia según el o
 
     <img src="/docs/images/pagos/pago-detalle.png" alt="Detalle de un pago manual en efectivo de $50.400 de Valentina Gómez: fecha del cobro, fecha de registro, registrado por Demo Terminal, pagado por Laura Gómez y la orden Pagada" />
 
+    Si le devolviste la plata a la familia, no lo elimines: usá **Reembolsar pago** (ver [Reembolsar un pago](#reembolsar-un-pago)).
+
     Si el pago se cargó por error, usá **Eliminar pago manual**. Eso revierte el cobro y vuelve a dejar pendiente lo imputado a las órdenes. Si el pago cubría entradas de un [evento](/docs/guides/eventos), esas entradas se cancelan.
 
     Si el pago salió de [conciliar un movimiento del banco](/docs/guides/conciliacion-bancaria), al eliminarlo el movimiento también se libera: vuelve a **Con sugerencias** (o **En revisión**) y lo podés conciliar de nuevo. Si esa conciliación había creado la orden, la orden queda **Por Cobrar**: se borró el pago, no la orden.
@@ -94,7 +96,7 @@ Al hacer clic en una fila se abre el detalle. La información cambia según el o
     También lista las órdenes cubiertas.
 
     <Info>
-      Los pagos online no se eliminan desde Fint. El estado cambia cuando el procesador informa un reembolso o un contracargo.
+      Los pagos online no se eliminan desde Fint. Para devolver uno, usá **Reembolsar pago** (ver [Reembolsar un pago](#reembolsar-un-pago)).
     </Info>
   </Tab>
 </Tabs>
@@ -162,14 +164,48 @@ La orden que queda parcial guarda la mora a la fecha del pago, igual que cuando 
   No se puede pagar más que el total de lo tildado. El monto tampoco puede ser tan bajo que no alcance para pagar completas las demás órdenes: en ese caso, destildá alguna. El pagador tiene que ser responsable de al menos uno de los alumnos, o tenés que dejar tildada la casilla para asociarlo. Las órdenes de eventos no aparecen en esta lista.
 </Info>
 
-## Devoluciones y contracargos
+## Reembolsar un pago
 
-Las devoluciones se gestionan en el **procesador** (Mercado Pago, Stripe, Pagos Online u otro conectado). Fint escucha esos eventos y actualiza el pago:
+Cuando le devolvés la plata a una familia, registralo en el pago. Desde Fint siempre se devuelve el **total** del pago.
 
-- **Reembolso**: si el procesador devuelve el pago completo, el pago pasa a **Reembolsado** y la orden vuelve a tener ese saldo pendiente. Si el pago era de entradas de un evento, las entradas se cancelan. Un reembolso **parcial** no cambia el pago en Fint.
-- **Contracargo**: el pago pasa a Contracargo.
+<Steps>
+  <Step title="Abrí el pago">
+    En **Pagos**, entrá al cobro y tocá **Reembolsar pago**, al pie del detalle. El botón aparece en los pagos **Exitoso**.
+  </Step>
+  <Step title="Elegí cómo se devuelve">
+    - **Devolver por** el procesador (Mercado Pago, Stripe, Pagos Online, Pagos360 o Nuvei): Fint le pide la devolución y la plata vuelve al medio con el que se pagó.
+    - **Ya lo devolví por fuera**: la devolviste por transferencia, en efectivo o desde el panel del procesador. Fint solo lo registra.
 
-Lo mismo vale para las ventas del [Punto de Venta](/docs/guides/pos-cobros). Si el cobro ya tiene factura, primero emití una [nota de crédito](/docs/guides/facturacion#nota-de-crédito-a-mano).
+    En un pago manual, en efectivo o por transferencia, la primera opción aparece deshabilitada con el motivo.
+  </Step>
+  <Step title="Decidí qué pasa con la orden">
+    En **Orden de pago** elegí **Queda pendiente (se vuelve a deber)** o **Se cancela**. Si el pago tiene una factura o un recibo vigente, aparece **Emitir nota de crédito**: la nota sale por el total. En **Nota (opcional)** podés dejar el motivo.
+
+    <img src="/docs/images/pagos/reembolso-modal-pago-manual.png" alt="Modal Reembolsar pago de una transferencia manual de $25.000: Devolver por el procesador deshabilitado porque es un pago manual, Ya lo devolví por fuera elegido, la orden queda pendiente y la nota Se suspendió la excursión por lluvia" />
+  </Step>
+  <Step title="Confirmá">
+    **Qué va a pasar** resume el resultado. Tocá **Reembolsar** con el importe: el pago pasa a **Reembolsado** y la orden queda como elegiste.
+
+    <img src="/docs/images/pagos/reembolso-pago-reembolsado.png" alt="Detalle del pago de $25.000 de Martina Sosa en estado Reembolsado, con la orden Excursión de 5.º grado otra vez Por Cobrar" />
+  </Step>
+</Steps>
+
+Según el pago, cambian algunas cosas:
+
+- **Entradas de un evento**: la orden se cancela siempre, así que no hay que elegir. Las entradas se anulan, vuelven al stock del evento y en **Asistentes** figuran como **Reembolsado**.
+- **Venta del [Punto de Venta](/docs/guides/pos-cobros)**: lo vendido vuelve al stock. En una venta de [Pagar después](/docs/guides/pos-pagar-despues), solo si cancelás la orden.
+- **Orden con más de un pago**: solo se descuenta el pago reembolsado. La orden sigue con lo que cubren los otros pagos y no se cancela.
+- **Pagos360**: devuelve el total y solo dentro de los 3 días del cobro. Pasado ese plazo, **Devolver por Pagos360** aparece deshabilitado; si devolviste la plata por otro lado, usá **Ya lo devolví por fuera**.
+- **Nuvei**: la devolución queda pedida (*Reembolso pedido: el pago se marca cuando el procesador lo confirme*) y el pago pasa a **Reembolsado** cuando Nuvei la confirma.
+- **Point o QR del Punto de Venta**: devolvé el cobro desde Mercado Pago. Fint marca el pago cuando recibe el aviso.
+
+Si tu organización factura con ARCA, en la sección **Actividad** del pago queda el reembolso con la fecha y quién lo hizo: *Marcado como reembolsado* cuando lo registraste vos, o *Reembolsado en el procesador* cuando Fint pidió la devolución.
+
+### Devoluciones desde el procesador y contracargos
+
+Si devolvés un cobro desde el panel del procesador, Fint recibe el aviso y aplica lo mismo: el pago pasa a **Reembolsado**, la orden vuelve a tener ese saldo pendiente y, si era de un evento, las entradas se anulan. Si el cobro tenía factura, emití la [nota de crédito](/docs/guides/facturacion#nota-de-crédito-a-mano) desde **Comprobantes**. Un reembolso **parcial** hecho en el procesador no cambia el pago en Fint. En Stripe, una devolución que solo retiene la comisión de Stripe cuenta como total.
+
+Si el pagador desconoce el cobro ante su tarjeta, el pago pasa a **Contracargo**.
 
 ## Exportar
 

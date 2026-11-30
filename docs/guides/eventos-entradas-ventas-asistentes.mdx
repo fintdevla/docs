@@ -55,6 +55,7 @@ Los estados operativos son:
 - **No admitido:** la entrada está vigente y todavía no se registró el ingreso.
 - **Admitido:** el ingreso ya fue registrado.
 - **Cancelado:** la entrada dejó de estar vigente.
+- **Reembolsado:** la entrada se anuló porque se devolvió el pago de la compra.
 
 En la [App de Admisión](/docs/guides/app-admision) se leen **Sin registrar**, **Registrado** y **Cancelado**. Es el mismo dato.
 
@@ -174,9 +175,7 @@ En el detalle, el recuadro **Razón de cancelación** muestra el motivo. Si se c
 
 Eliminar una entrada activa también devuelve su unidad. Si ya estaba cancelada, eliminarla no vuelve a aumentar el stock. En un combo, se devuelve sólo el componente cancelado, no el pack completo.
 
-Para una compra online, gestioná el reembolso según el procedimiento del procesador. Cuando Fint recibe y aplica la devolución, anula las entradas restantes y devuelve sus unidades, sin duplicar las ya liberadas.
-
-Verificá luego el estado del pago y de las entradas. La guía de [Pagos](/docs/guides/pagos#devoluciones-y-contracargos) explica el seguimiento de devoluciones y contracargos.
+Para devolver la plata de una compra, abrí el pago en **Pagos** y usá **Reembolsar pago**. Fint anula las entradas restantes, cancela la orden y devuelve las unidades al stock, sin duplicar las ya liberadas. En **Asistentes**, esas entradas figuran como **Reembolsado** y su detalle dice **Compra reembolsada**. Lo mismo pasa si la devolución se hace desde el panel del procesador. El paso a paso está en [Reembolsar un pago](/docs/guides/pagos#reembolsar-un-pago).
 
 ## Seguir el stock y su historial
 
