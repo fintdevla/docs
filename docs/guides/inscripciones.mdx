@@ -1,0 +1,81 @@
+---
+title: 'Inscripciones'
+description: 'Un formulario de inscripción con su recorrido: pedís los datos, cobrás la matrícula, revisás la documentación y le avisás a la familia en cada paso'
+---
+
+Con **Inscripciones** armás el formulario que completa una familia para anotar a un alumno, y decidís qué pasa después: cobrar la matrícula, asignarle la cuota del año, ponerle una etiqueta, esperar a que alguien del colegio revise la documentación o rechazar la solicitud. Fint lleva a cada familia por ese camino, le avisa por email en cada etapa y te muestra en qué punto está cada una.
+
+Sirve para la admisión de alumnos nuevos y también para la reinscripción de los que ya tenés.
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/sanmartin-aprobar-y-pagar.jpg" src="/docs/images/inscripciones/videos/sanmartin-aprobar-y-pagar.mp4"></video>
+</Frame>
+
+## Conceptos
+
+### La inscripción y su recorrido
+
+Una inscripción es el formulario que publicás, con un nombre (por ejemplo, «Admisión 2027»), un link para compartir y, si querés, fechas de apertura y cierre. Puede estar en borrador, publicada, finalizada o archivada.
+
+El recorrido es el camino que sigue cada familia desde que empieza hasta que termina. Lo armás en un lienzo, de arriba hacia abajo, con bloques: un formulario, un cobro, una asignación de ítem, una etiqueta, un email, una condición, una aprobación manual o un final. Las condiciones y las aprobaciones abren el camino en ramas, y cada rama termina en su propio final.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-recorrido-hd.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Recorrido de la Inscripción 2027 del Nivel Inicial del Jardín Los Girasoles: Inicio con portada, Formulario Datos de inscripción, Cobrar Matrícula 2027 y final Inscripto, publicada" />
+</Frame>
+
+### Las solicitudes
+
+Cada vez que alguien completa el primer formulario se crea una solicitud. Avanza sola por el recorrido y se detiene donde hace falta algo: que la familia complete otro formulario, que pague o que alguien del colegio decida. En todo momento está en una de estas etapas:
+
+| Etapa | Qué significa |
+| --- | --- |
+| Completando | La familia todavía tiene un formulario por completar. |
+| Espera aprobación | Llegó a una aprobación manual. Alguien del colegio tiene que aprobarla o rechazarla. |
+| Falta el pago | Se generó el cobro y falta que lo pague. |
+| Inscripto | Terminó en un final Inscripto. |
+| Rechazado | Terminó en un final Rechazado. |
+| Baja | Terminó en un final Baja: el alumno eligió no seguir. |
+| Venció el pago | No pagó a tiempo y se anuló el cobro. Si eligió una opción con cupo, su lugar quedó libre. |
+
+### Alumnos nuevos o alumnos existentes
+
+Al crear la inscripción elegís para quién es. Una inscripción para alumnos nuevos crea al alumno y a su responsable con los datos del formulario. Una inscripción **Para alumnos existentes** sirve para reinscribir o confirmar la vacante: cada alumno entra al link con su documento y el formulario le llega con sus datos ya cargados. No se crea ningún alumno.
+
+### El link y el portal del alumno
+
+Cada inscripción tiene su link, que copiás con **Copiar link**. Es lo que compartís con las familias por email, WhatsApp o en la web del colegio.
+
+Los emails de aviso llevan el botón **Ir a mi portal**. Ese es el portal del alumno: ahí ve cómo sigue su inscripción, sus pagos y sus datos.
+
+## Activar Inscripciones
+
+Entrá a **Configuración → Funcionalidades** y, en la sección **Alumnos**, prendé **Inscripciones**. El menú suma **Inscripciones** al instante. Ver [Funcionalidades](/docs/guides/configuracion-funcionalidades).
+
+Antes de armar la primera, tené listo el ítem que vas a cobrar (por ejemplo, la matrícula) y, si vas a asignar la cuota del año, el ítem de la cuota. Se crean desde [Items](/docs/guides/items-liquidaciones).
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-listado.png" alt="Pantalla Inscripciones con la tarjeta Inscripción 2027 — Nivel Inicial: 8 iniciaron, 4 inscriptos, cierra el 26 de febrero de 2027, publicada, con los botones editar, copiar link y más opciones" />
+</Frame>
+
+## Guías de Inscripciones
+
+<CardGroup cols={2}>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Formularios, cobros, condiciones, aprobaciones y avisos
+  </Card>
+  <Card title="Publicar y compartir" icon="share-nodes" href="/docs/guides/inscripciones-publicar">
+    El link, las fechas y los cambios después de publicar
+  </Card>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Aprobar, rechazar, cobrar y ver qué queda en la ficha
+  </Card>
+  <Card title="Lo que ve la familia" icon="mobile-screen" href="/docs/guides/inscripciones-familias">
+    El formulario, el seguimiento, el pago y el portal del alumno
+  </Card>
+  <Card title="Tres ejemplos" icon="school" href="/docs/guides/inscripciones-ejemplos">
+    Un jardín, un colegio y un instituto, de lo más simple a lo más completo
+  </Card>
+  <Card title="Conectar un agente de IA" icon="robot" href="/docs/guides/agentes-ia">
+    Pedile a tu agente que arme una inscripción por vos
+  </Card>
+</CardGroup>

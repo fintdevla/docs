@@ -61,6 +61,17 @@
       ]
     },
     {
+      "group": "Inscripciones",
+      "pages": [
+        "docs/guides/inscripciones",
+        "docs/guides/inscripciones-armar",
+        "docs/guides/inscripciones-publicar",
+        "docs/guides/inscripciones-solicitudes",
+        "docs/guides/inscripciones-familias",
+        "docs/guides/inscripciones-ejemplos"
+      ]
+    },
+    {
       "group": "Cobranzas",
       "pages": [
         {
@@ -178,6 +189,7 @@
         "docs/guides/configuracion-integraciones",
         "docs/guides/configuracion-funcionalidades",
         "docs/guides/configuracion-desarrolladores",
+        "docs/guides/agentes-ia",
         "docs/guides/conectar-mercado-pago",
         "docs/guides/facturacion-arca"
       ]
