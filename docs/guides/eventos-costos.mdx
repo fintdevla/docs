@@ -1,0 +1,140 @@
+---
+title: 'Calculá tus ganancias y costos'
+description: 'Cuánto te queda de cada entrada después de la comisión de Fint, Mercado Pago y los impuestos'
+---
+
+import { CalculadoraEntradas } from '/snippets/calculadora-entradas.jsx';
+
+Antes de ponerle precio a tus entradas, conviene saber cuánto te queda de cada venta. Cargá tus números en la calculadora: podés partir del precio o de lo que querés recibir. Más abajo está el ejemplo paso a paso.
+
+## Calculadora
+
+<CalculadoraEntradas />
+
+En **Organización**, elegí **Jurídica exenta** si tu organización no paga Ganancias, o **Micro o pyme** si tenés ese certificado: cambia cuánto recuperás del impuesto a los débitos y créditos.
+
+## Cómo se arma la cuenta
+
+Usamos un mismo ejemplo de punta a punta: un evento con **entradas de $1.000** y **500 lugares**.
+
+<Steps>
+  <Step title="Ingresos brutos">
+    Multiplicá el precio de la entrada por la cantidad de lugares. Si vendés todo, entran $500.000.
+
+    Ese es el techo. Los pasos que siguen muestran qué se descuenta.
+  </Step>
+  <Step title="Comisión de Fint">
+    Fint cobra una comisión por cada pago registrado con éxito. En el ejemplo es del 5%, o sea $50 por entrada y $25.000 sobre el evento completo.
+
+    Vos decidís si esa comisión sale de tu precio o la paga el comprador. Se elige en **Costo del servicio**, dentro de la configuración del evento:
+
+    <Tabs>
+      <Tab title="Incluido en la entrada">
+        La comisión queda dentro del precio. El comprador paga $1.000 y a vos te llegan $950.
+      </Tab>
+      <Tab title="Discriminado">
+        La comisión se muestra aparte, con el porcentaje que cargues. El comprador paga $1.050 ($1.000 de la entrada más $50 de costo del servicio) y tu entrada no pierde los $50.
+      </Tab>
+    </Tabs>
+
+    <Info>
+      El porcentaje depende de la configuración de tu organización. Usá el valor que muestra la pantalla del evento.
+    </Info>
+  </Step>
+  <Step title="Comisión de Mercado Pago">
+    Mercado Pago cobra por cada venta, y cuanto antes quieras el dinero, más alta es la comisión. El porcentaje también cambia según la provincia de tu cuenta. Estas son las tarifas para link de pago y checkout, iguales para todos los medios de pago:
+
+    | Tenés el dinero disponible | Buenos Aires, Chubut y Entre Ríos | CABA y otras provincias |
+    | --- | --- | --- |
+    | Al instante | 6,60% + IVA | 6,29% + IVA |
+    | A los 10 días | 4,61% + IVA | 4,39% + IVA |
+    | A los 18 días | 3,56% + IVA | 3,39% + IVA |
+    | A los 35 días | 1,56% + IVA | 1,49% + IVA |
+
+    A cada porcentaje se le suma el 21% de IVA. En el ejemplo elegimos Buenos Aires a 35 días: 1,56% + IVA son $18,88 por entrada.
+
+    Las tarifas cambian cada tanto. Confirmá las vigentes para tu provincia en los [costos de Mercado Pago](https://www.mercadopago.com.ar/ayuda/33392).
+  </Step>
+  <Step title="Impuestos">
+    Mercado Pago puede descontarte dos impuestos al acreditarte cada venta. Cuáles y cuánto depende de tu organización.
+
+    <AccordionGroup>
+      <Accordion title="Retención de Ingresos Brutos (SIRCUPA y SIRTAC)">
+        Es un adelanto del impuesto que Mercado Pago retiene por cuenta de las provincias. Usa dos sistemas de la Comisión Arbitral: SIRCUPA, para la plata que entra a tu cuenta, y SIRTAC, para los cobros con tarjeta y QR.
+
+        No hay una alícuota única: cada provincia asigna la tuya todos los meses en un padrón, y va del 0,01% al 5%. En el ejemplo usamos 2% ($20 por entrada). Podés ver la tuya con tu CUIT en la [consulta de padrones de la Comisión Arbitral](https://sircreb.comarb.gob.ar/sircreb/contribuyente/).
+
+        Si estás inscripto, la descontás del impuesto en tu declaración jurada. Si te queda saldo a favor todos los meses, podés pedir una alícuota menor o salir del padrón.
+      </Accordion>
+      <Accordion title="Impuesto a los débitos y créditos (0,6%)">
+        Mercado Pago lo cobra sobre la plata que entra a cuentas de **personas jurídicas**: asociaciones civiles, fundaciones, SRL, SA. A personas humanas y monotributistas no se les cobra.
+
+        Solo una parte se recupera: en general podés computar el 33% como pago a cuenta de Ganancias, y las micro y pequeñas empresas, el 100%. Si tu organización está exenta de Ganancias, es un costo. Más detalle en [ARCA](https://www.afip.gob.ar/creditosyDebitos/casos-especiales/computo-en-ganancias.asp).
+
+        En el ejemplo son $6 por entrada, de los que recuperás $1,98.
+      </Accordion>
+    </AccordionGroup>
+
+    Ganancias e IVA no se retienen: esos regímenes se derogaron para los cobros electrónicos desde el 1 de septiembre de 2024 ([RG 5554/2024](https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=4255)).
+  </Step>
+</Steps>
+
+## El resultado
+
+Con todo junto, esto es lo que te acreditan por una entrada de $1.000 en una asociación civil de Buenos Aires, con la comisión incluida en el precio y el dinero a 35 días:
+
+| Concepto | Importe |
+| --- | --- |
+| Valor de la entrada | $1.000 |
+| Comisión de Fint (5%) | −$50 |
+| Mercado Pago a 35 días (1,56% + IVA) | −$18,88 |
+| Impuesto a los débitos y créditos (0,6%) | −$6 |
+| Retención de Ingresos Brutos (2%) | −$20 |
+| **Te acreditan** | **$905,12** |
+
+De esos descuentos, recuperás después $20 de Ingresos Brutos y $1,98 de débitos y créditos en tus declaraciones juradas.
+
+<Tip>
+  ¿Querés recibir un monto fijo por entrada? Cargalo en la pestaña **Sé cuánto quiero recibir** de la calculadora y te dice a qué precio ponerla. Si preferís que el comprador cubra la comisión de Fint, en **La comisión la paga** elegí **El comprador**.
+</Tip>
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Fint cobra algo más además de la comisión?">
+    No. La comisión por pago es el único costo de Fint. Lo demás depende de tu procesador de pago y de tu situación impositiva.
+  </Accordion>
+  <Accordion title="¿Los impuestos son plata que pierdo?">
+    En parte. La retención de Ingresos Brutos la descontás en tu declaración jurada si estás inscripto. Del impuesto a los débitos y créditos recuperás el 33% (o el 100% si sos micro o pequeña empresa), y nada si tu organización está exenta de Ganancias.
+  </Accordion>
+  <Accordion title="¿Tengo que sumar retenciones de Ganancias o IVA?">
+    No. Desde el 1 de septiembre de 2024 no hay retenciones de Ganancias ni de IVA sobre cobros con tarjeta y medios electrónicos ([RG 5554/2024](https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=4255)).
+  </Accordion>
+  <Accordion title="¿Por qué el recargo es mayor que la suma de los costos?">
+    Porque cada porcentaje se cobra sobre el precio final, y no sobre lo que querés recibir. En el ejemplo, los costos suman 9,49%. Si a $1.000 le sumás 9,49%, la entrada queda en $1.095 y te acreditan $991,11. Para que te lleguen $1.000 limpios, la entrada tiene que costar $1.105, un 10,48% más. Ese es el **Recargo para cubrirlos** que te muestra la calculadora.
+  </Accordion>
+  <Accordion title="¿Dónde veo lo que me retuvo Mercado Pago?">
+    En tu cuenta de Mercado Pago, en la sección de retenciones: figura el impuesto, la jurisdicción, la fecha, el porcentaje y el monto de cada una.
+  </Accordion>
+  <Accordion title="¿Y si uso otro procesador de pago?">
+    La cuenta es la misma. En la calculadora elegí **Otro procesador** y cargá su comisión con IVA incluido.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Los porcentajes de esta guía son de referencia (diciembre de 2026). Consultá con tu contador cuáles aplican a tu organización.
+</Note>
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Crear y publicar" icon="calendar-plus" href="/docs/guides/eventos-crear-publicar">
+    Configurá el evento y el costo del servicio.
+  </Card>
+  <Card title="Conectar Mercado Pago" icon="credit-card" href="/docs/guides/conectar-mercado-pago">
+    Conectá el procesador para vender online.
+  </Card>
+  <Card title="Entradas, ventas y asistentes" icon="ticket" href="/docs/guides/eventos-entradas-ventas-asistentes">
+    Seguí las ventas una vez publicado.
+  </Card>
+</CardGroup>
