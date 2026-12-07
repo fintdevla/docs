@@ -11,9 +11,9 @@ export const CalculadoraEntradas = () => {
   };
   const recuperos = { juridica: 0.33, pyme: 1, exenta: 0, humana: 0 };
 
-  const [modo, setModo] = useState("precio");
+  const [modo, setModo] = useState("objetivo");
   const [precio, setPrecio] = useState("1000");
-  const [objetivo, setObjetivo] = useState("950");
+  const [objetivo, setObjetivo] = useState("1000");
   const [cantidad, setCantidad] = useState("500");
   const [comisionFint, setComisionFint] = useState("5");
   const [quienPaga, setQuienPaga] = useState("incluido");
@@ -57,7 +57,10 @@ export const CalculadoraEntradas = () => {
     return { paga, fint, mp, dc, ii, acreditado, recuperable };
   };
 
-  const porPeso = cuenta(1).acreditado;
+  const unidad = cuenta(1);
+  const porPeso = unidad.acreditado;
+  const costoTotal = unidad.paga > 0 ? 1 - unidad.acreditado / unidad.paga : 0;
+  const recargo = porPeso > 0 ? 1 / porPeso - 1 : 0;
   const p = modo === "precio" ? num(precio) : porPeso > 0 ? Math.ceil(num(objetivo) / porPeso) : 0;
   const c = cuenta(p);
   const q = Math.floor(num(cantidad));
@@ -91,6 +94,9 @@ export const CalculadoraEntradas = () => {
     .fc-row { display:flex; justify-content:space-between; gap:16px; padding:6px 0; border-bottom:1px solid var(--fc-line); color:var(--fc-muted); }
     .fc-row:last-child { border-bottom:0; font-weight:600; color:var(--fc-text); }
     .fc-amt { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .fc-ref { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; padding:12px 14px; border:1px solid var(--fc-border); border-radius:10px; background:var(--fc-bg); }
+    .fc-ref b { display:block; margin-top:2px; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .fc-ref small { display:block; margin-top:2px; font-size:12px; color:var(--fc-muted); line-height:1.35; }
     .fc-note { margin:8px 0 0; font-size:12px; color:var(--fc-muted); }
   `;
 
@@ -142,18 +148,18 @@ export const CalculadoraEntradas = () => {
       <style>{css}</style>
       <div className="fc-body">
         <div className="fc-tabs">
-          <button type="button" className="fc-tab" data-on={modo === "precio" ? "1" : "0"} onClick={() => setModo("precio")}>
-            Tengo el precio
-          </button>
           <button type="button" className="fc-tab" data-on={modo === "objetivo" ? "1" : "0"} onClick={() => setModo("objetivo")}>
             Sé cuánto quiero recibir
+          </button>
+          <button type="button" className="fc-tab" data-on={modo === "precio" ? "1" : "0"} onClick={() => setModo("precio")}>
+            Ya tengo el precio
           </button>
         </div>
 
         <div className="fc-grid">
-          {modo === "precio"
-            ? campo("Precio de la entrada", numero(precio, setPrecio, { prefijo: "$" }))
-            : campo("Quiero recibir por entrada", numero(objetivo, setObjetivo, { prefijo: "$" }))}
+          {modo === "objetivo"
+            ? campo("Quiero recibir por entrada", numero(objetivo, setObjetivo, { prefijo: "$" }))
+            : campo("Precio de la entrada", numero(precio, setPrecio, { prefijo: "$" }))}
           {campo("Entradas a vender", numero(cantidad, setCantidad))}
           {campo("Comisión de Fint", numero(comisionFint, setComisionFint, { sufijo: "%" }))}
 
@@ -198,6 +204,19 @@ export const CalculadoraEntradas = () => {
             <div className="fc-big" style={{ color: "var(--fc-accent)" }}>
               {pesos(c.acreditado * q, false)}
             </div>
+          </div>
+        </div>
+
+        <div className="fc-ref">
+          <div>
+            <span className="fc-label">Costos totales</span>
+            <b>{porcentaje(costoTotal * 100, true)}</b>
+            <small>de lo que paga el comprador</small>
+          </div>
+          <div>
+            <span className="fc-label">Recargo para cubrirlos</span>
+            <b>{porcentaje(recargo * 100, true)}</b>
+            <small>sumalo a lo que querés recibir</small>
           </div>
         </div>
 
