@@ -40,9 +40,11 @@
             "root": "docs/guides/inscripciones",
             "pages": [
               "docs/guides/inscripciones-armar",
+              "docs/guides/inscripciones-formularios-externos",
               "docs/guides/inscripciones-publicar",
               "docs/guides/inscripciones-solicitudes",
               "docs/guides/inscripciones-familias",
+              "docs/guides/inscripciones-asistentes",
               "docs/guides/inscripciones-ejemplos"
             ]
           },

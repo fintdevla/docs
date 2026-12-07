@@ -131,7 +131,9 @@ Sirve para un cobro que las reglas no tomaron, para un pago viejo o para una exc
     <img src="/docs/images/facturacion/pago-comprobantes.png" alt="Sección Comprobantes en el detalle de un pago" />
   </Step>
   <Step title="Registrar comprobante">
-    El **+** abre **Registrar comprobante**. Elegí **Factura** o **Recibo**, la fecha, el concepto, el punto de venta y el monto (viene el total del pago; lo podés editar). En una factura también elegís la alícuota.
+    El **+** abre **Registrar comprobante**. El tipo viene elegido según el pago: **Factura** si todavía no tiene una factura vigente, y **Recibo** si ya la tiene (en ese caso también aparecen **Nota de Crédito** y **Nota de Débito**). Revisá la fecha, el concepto, el punto de venta y el monto (viene el total del pago; lo podés editar). En una factura también elegís la alícuota.
+
+    <img src="/docs/images/facturacion/registrar-comprobante.png" style={{ maxWidth: '480px' }} alt="Registrar comprobante de un pago sin comprobantes: Factura elegida, fecha 7 Dic 2026 con la ayuda ARCA acepta hasta 10 días hacia atrás, concepto Servicios, punto de venta 1, alícuota 0% (Exento), monto 48.500 pesos, el switch Enviar comprobante por email y Confirmar" />
   </Step>
   <Step title="Confirmá">
     Fint envía el pedido a ARCA. Si sale bien, el comprobante queda **Procesado**, con CAE y PDF.

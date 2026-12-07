@@ -1,0 +1,129 @@
+---
+title: 'Formularios externos'
+description: 'Un formulario del recorrido que no completa la familia sino otra persona, como el colegio anterior o un médico, desde un link propio'
+---
+
+A veces parte de la información no la tiene la familia. El informe del colegio anterior, un apto médico o la referencia de un docente los completa otra persona. Para eso está el **Formulario externo**: la familia recibe un link, se lo pasa a quien corresponde y esa persona responde sin ver nada más de la inscripción. Las respuestas te llegan a la solicitud, como las de cualquier formulario.
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/sanmartin-externo-recorrido.jpg" src="/docs/images/inscripciones/videos/sanmartin-externo-recorrido.mp4"></video>
+</Frame>
+
+## Un ejemplo: pases de otro colegio
+
+El Colegio San Martín recibe alumnos que vienen de otra escuela. Arma «Pases de otro colegio 2027» y, antes de decidir, quiere un informe firmado por el colegio actual de cada uno:
+
+1. La familia completa «Datos del alumno»: los datos del alumno y del responsable, su colegio actual y el año al que entra.
+2. **Formulario externo** «Informe del colegio anterior»: lo completa la secretaría del colegio actual. Pregunta quién completa el informe, si adeuda materias y cuáles, cómo es la convivencia y pide el boletín del último año.
+3. **Aprobación manual**: con el informe a la vista, la secretaría del San Martín decide.
+4. Si se aprueba, **Cobrar** la matrícula de ingreso y final **Inscripto**. Si se rechaza, **Rechazado**.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-recorrido.png" alt="Recorrido Pases de otro colegio 2027: Inicio, Formulario Datos del alumno, Formulario externo Informe del colegio anterior, Aprobación manual con las ramas Si se aprueba, que cobra la Matrícula de ingreso 2027 y termina en Inscripto, y Si se rechaza, que termina en Rechazado" />
+</Frame>
+
+## Agregar un formulario externo
+
+<Steps>
+  <Step title="Tocá el + donde va el formulario">
+    Tiene que ir después del primer formulario: el primero siempre lo completa quien se inscribe. En **Agregar bloque**, dentro de **Pedir datos**, elegí **Formulario externo**.
+
+    <Frame>
+      <img src="/docs/images/inscripciones/sanmartin-externo-agregar-bloque.png" alt="Panel Agregar bloque con Formulario externo en el grupo Pedir datos y su aclaración: lo completa otra persona desde un link que le pasa quien se inscribe" />
+    </Frame>
+  </Step>
+  <Step title="Armá las preguntas">
+    Igual que en cualquier [formulario](/docs/guides/inscripciones-armar#el-formulario): título, preguntas, secciones, archivos y **Mostrar solo si…**. Lo que se responde acá queda en la inscripción; no completa datos de la ficha del alumno.
+  </Step>
+  <Step title="Decidí si la inscripción espera la respuesta">
+    Con **La inscripción espera esta respuesta** prendido (viene así), la solicitud se queda en ese paso hasta que la otra persona responde y después sigue sola. Apagado, sigue sin esperar y la respuesta se suma cuando llega.
+  </Step>
+  <Step title="Revisá lo que ve la familia">
+    En **Mensaje en pantalla** escribís el título y la descripción que la familia ve junto al link. En **Enviar email** está el aviso que le llega con el link; con **Editar** cambiás el asunto, el título, el color y el texto. Si apagás el email, la familia solo ve el link en su pantalla.
+  </Step>
+</Steps>
+
+A la derecha, la **Vista previa** muestra las dos caras: «Quien se inscribe ve esto:» y «Quien lo completa ve esto:».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-formulario.png" alt="Editar formulario del Informe del colegio anterior: La inscripción espera esta respuesta prendido, el mensaje en pantalla Falta el informe de tu colegio actual, el email Pedile el informe a tu colegio actual y las preguntas; a la derecha, lo que ve quien se inscribe, con el link y Copiar, y lo que ve quien lo completa" />
+</Frame>
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/sanmartin-externo-armar.jpg" src="/docs/images/inscripciones/videos/sanmartin-externo-armar.mp4"></video>
+</Frame>
+
+### ¿Esperar o no esperar?
+
+- **Esperar** cuando el paso siguiente depende de esa respuesta: una aprobación que necesita el informe, un cobro que se genera recién cuando hay apto médico, o una condición o un caso que miran una pregunta del formulario externo.
+- **No esperar** cuando es información que querés tener pero no frena nada, como una referencia que llega después de la inscripción.
+
+<Warning>
+  Si una **Condición**, o un caso de **Cobrar**, **Asignar ítem** o **Agregar etiqueta**, mira una pregunta del formulario externo, dejá prendido **La inscripción espera esta respuesta**. Si no espera, la solicitud pasa por ese bloque antes de que la otra persona responda.
+</Warning>
+
+## Qué ve cada uno
+
+### La familia
+
+Al terminar su formulario ve el mensaje que escribiste, el link y el botón **Copiar**. También le llega el email con el mismo link. Lo único que tiene que hacer es pasárselo a quien lo tiene que completar, por WhatsApp o por email.
+
+Cuando la otra persona responde, la pantalla lo dice: «Ya completaron «Informe del colegio anterior»», y la solicitud sigue su camino. La familia no ve las respuestas.
+
+<CardGroup cols={2}>
+  <Frame>
+    <img src="/docs/images/inscripciones/sanmartin-externo-familia-link.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Seguimiento de Delfina Ruiz en el celular: Falta el informe de tu colegio actual, el texto que pide pasarle el link a la secretaría, el link y el botón Copiar" />
+  </Frame>
+  <Frame>
+    <img src="/docs/images/inscripciones/sanmartin-externo-familia-revisando.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Seguimiento de Delfina Ruiz: Estamos revisando la solicitud y, abajo, Ya completaron Informe del colegio anterior" />
+  </Frame>
+</CardGroup>
+
+### Quien completa el formulario
+
+Abre el link y ve el nombre de la institución, el de la inscripción, el nombre y apellido del alumno, y las preguntas. Nada más: ni el documento, ni el email, ni lo que respondió la familia. Toca **Enviar** y ve «Recibimos tus respuestas». Se responde una sola vez.
+
+Si la solicitud ya terminó (se rechazó, se dio de baja o venció el pago), el link muestra «Este formulario ya no se puede responder».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-responder.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Lo que ve el colegio de origen en el celular: Pases de otro colegio 2027, Delfina Ruiz, Informe del colegio anterior con quién completa el informe, si adeuda materias, convivencia y conducta, el boletín del último año y el botón Enviar" />
+</Frame>
+
+<Tip>
+  Fint no guarda quién respondió. Si te importa saberlo, sumá una pregunta como «Quién completa el informe» con la nota «Nombre y cargo en el colegio». Y como la otra persona no sabe quién le pide el informe más allá del nombre de tu institución, conviene que el título del formulario lo deje claro.
+</Tip>
+
+### Vos, en las solicitudes
+
+Mientras falta la respuesta, la solicitud aparece en **Completando el formulario** con la etapa **Espera a otra persona** y el nombre del formulario. Al abrirla ves «Falta que otra persona complete «Informe del colegio anterior». La inscripción espera esa respuesta.» y el botón **Copiar link**, por si la familia lo perdió y te lo pide.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-solicitud-esperando.png" alt="Solicitud de Tomás Herrera en Espera a otra persona, con el aviso Falta que otra persona complete Informe del colegio anterior, el botón Copiar link y los datos del alumno" />
+</Frame>
+
+Cuando la otra persona envía, sus respuestas aparecen en la solicitud como un formulario más, con los archivos, y en la **Actividad** queda «Otra persona completó «Informe del colegio anterior»».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-solicitud-informe.png" alt="Solicitud de Delfina Ruiz, inscripta, con el Informe del colegio anterior: lo completó la secretaria académica, adeuda Matemática de primer año, la convivencia y el boletín en PDF; abajo, la actividad con la aprobación, el cobro, el pago y el email de confirmación" />
+</Frame>
+
+## Para tener en cuenta
+
+- Cada solicitud tiene su propio link. No sirve para otra familia ni para otro formulario.
+- El email con el link sale una vez, cuando la solicitud llega a ese paso. Si la familia lo pierde, lo copia de nuevo desde su pantalla o vos se lo pasás con **Copiar link**.
+- Si el formulario externo va después de un **Cobrar**, el link aparece recién cuando la familia paga.
+- Si la inscripción se cierra o se archiva, los links de las solicitudes que ya estaban en camino siguen funcionando.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Los demás bloques
+  </Card>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Aprobar con el informe a la vista
+  </Card>
+  <Card title="Ejemplos" icon="school" href="/docs/guides/inscripciones-ejemplos">
+    Pases de otro colegio, completo
+  </Card>
+</CardGroup>
