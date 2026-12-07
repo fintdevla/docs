@@ -129,6 +129,7 @@
                 "expanded": false,
                 "pages": [
                   "docs/guides/eventos-crear-publicar",
+                  "docs/guides/eventos-costos",
                   "docs/guides/eventos-entradas-ventas-asistentes",
                   "docs/guides/app-admision",
                   "docs/guides/meta-pixel"

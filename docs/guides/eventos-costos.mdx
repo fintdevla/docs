@@ -1,0 +1,90 @@
+---
+title: 'Calculá tus ganancias y costos'
+description: 'Cuánto recibís por cada entrada después de la comisión de Fint, el procesador de pago y los impuestos'
+---
+
+Antes de poner el precio de tus entradas, conviene saber cuánto te queda de cada venta. Esta guía arma la cuenta paso a paso con un mismo ejemplo: un evento con entradas de $1.000 y 500 lugares.
+
+## 1. Ingresos brutos
+
+El punto de partida es simple: multiplicá el precio de la entrada por la cantidad de lugares disponibles. Con entradas de $1.000 y 500 lugares, si vendés todo entran $500.000.
+
+Ahora veamos qué costos se descuentan de ese número.
+
+## 2. Comisión de Fint
+
+Fint cobra una comisión por cada pago registrado con éxito. En este ejemplo usamos un 5%: por una entrada de $1.000 recibís $950 en tu cuenta bancaria o billetera.
+
+Sobre el evento completo, de los $500.000 brutos la comisión es de $25.000 y te quedan $475.000.
+
+<Info>
+  El porcentaje de comisión depende de la configuración de tu organización. Usá el valor que muestra la pantalla del evento.
+</Info>
+
+### Elegí quién paga la comisión
+
+Podés trasladar la comisión al comprador. En la configuración del evento, el **Costo del servicio** tiene dos opciones:
+
+- **Incluido en la entrada**: la comisión sale del precio. El comprador paga $1.000 y vos recibís $950.
+- **Discriminado**: la comisión se muestra aparte, con el porcentaje que cargues. El comprador paga $1.000 de la entrada más $50 de costo del servicio: **$1.050** en total.
+
+La guía [Crear y publicar tu primer evento](/docs/guides/eventos-crear-publicar#4-configurar-la-experiencia-de-compra) muestra dónde se configura.
+
+## 3. Costos fuera de Fint
+
+Fint no cobra nada más. Pero según tu organización puede haber otros descuentos que vienen del procesador de pago, del banco o de los impuestos.
+
+### Comisión del procesador de pago
+
+Si cobrás con Mercado Pago, cada venta paga una comisión que depende de en cuántos días querés tener el dinero disponible. Esta es la tabla de referencia para Buenos Aires, Chubut y Entre Ríos:
+
+<img src="/docs/images/eventos/mercado-pago-comisiones.png" alt="Comisiones de Mercado Pago por plazo de acreditación: 6,60% al instante, 4,61% a 10 días, 3,56% a 18 días y 1,56% a 35 días" />
+
+Los porcentajes cambian con el tiempo y según la provincia. Consultá los valores vigentes en la [ayuda de Mercado Pago](https://www.mercadopago.com.ar/ayuda/33392).
+
+<Tip>
+  Preguntale a tu procesador de pago cuáles son sus costos actuales y sumalos a tu cálculo antes de fijar el precio.
+</Tip>
+
+### Impuestos
+
+Según el tipo de organización y su situación ante ARCA, cada venta puede tener una retención de Ingresos Brutos y el impuesto a los débitos y créditos bancarios.
+
+Hoy las billeteras virtuales, como Mercado Pago, no aplican retenciones ni percepciones de Ganancias e IVA, así que no hace falta sumarlas.
+
+Con valores aproximados, para una organización alcanzada por los dos, sobre una entrada de $1.000 el impuesto a los débitos y créditos es de unos $6 y la retención de Ingresos Brutos, de unos $20.
+
+Estos importes no son una pérdida: quedan a tu favor y los podés usar en tu próxima declaración jurada.
+
+<Tip>
+  Consultá con tu contador qué impuestos alcanzan a tu organización.
+</Tip>
+
+## 4. La cuenta completa
+
+Con todo junto, esto es lo que te queda de una entrada de $1.000. Para Mercado Pago tomamos una comisión de 1,49% más IVA.
+
+| Concepto | Importe |
+| --- | --- |
+| Valor de la entrada | $1.000 |
+| Comisión de Fint (5%) | −$50 |
+| Comisión de Mercado Pago (1,49% + IVA) | −$18 |
+| Impuesto a los débitos y créditos | −$6 |
+| Retención de Ingresos Brutos | −$20 |
+| **Te queda** | **$906** |
+
+Con esta cuenta podés decidir el precio con más datos: si querés recibir un monto neto, partí de ese número y sumá los costos. Y si preferís que el comprador cubra la comisión de Fint, elegí **Discriminado** en el costo del servicio.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Crear y publicar" icon="calendar-plus" href="/docs/guides/eventos-crear-publicar">
+    Configurá el evento y el costo del servicio.
+  </Card>
+  <Card title="Conectar Mercado Pago" icon="credit-card" href="/docs/guides/conectar-mercado-pago">
+    Conectá el procesador para vender online.
+  </Card>
+  <Card title="Entradas, ventas y asistentes" icon="ticket" href="/docs/guides/eventos-entradas-ventas-asistentes">
+    Seguí las ventas una vez publicado.
+  </Card>
+</CardGroup>
