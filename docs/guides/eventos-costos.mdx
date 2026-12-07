@@ -1,79 +1,99 @@
 ---
 title: 'Calculá tus ganancias y costos'
-description: 'Cuánto recibís por cada entrada después de la comisión de Fint, el procesador de pago y los impuestos'
+description: 'Cuánto te queda de cada entrada después de la comisión de Fint, Mercado Pago y los impuestos'
 ---
 
-Antes de poner el precio de tus entradas, conviene saber cuánto te queda de cada venta. Esta guía arma la cuenta paso a paso con un mismo ejemplo: un evento con entradas de $1.000 y 500 lugares.
+import { CalculadoraEntradas } from '/snippets/calculadora-entradas.jsx';
 
-## 1. Ingresos brutos
+Antes de ponerle precio a tus entradas, conviene saber cuánto te queda de cada venta. Cargá tus números en la calculadora o seguí el ejemplo paso a paso.
 
-El punto de partida es simple: multiplicá el precio de la entrada por la cantidad de lugares disponibles. Con entradas de $1.000 y 500 lugares, si vendés todo entran $500.000.
+## Calculadora
 
-Ahora veamos qué costos se descuentan de ese número.
+<CalculadoraEntradas />
 
-## 2. Comisión de Fint
+## Cómo se arma la cuenta
 
-Fint cobra una comisión por cada pago registrado con éxito. En este ejemplo usamos un 5%: por una entrada de $1.000 recibís $950 en tu cuenta bancaria o billetera.
+Usamos un mismo ejemplo de punta a punta: un evento con **entradas de $1.000** y **500 lugares**.
 
-Sobre el evento completo, de los $500.000 brutos la comisión es de $25.000 y te quedan $475.000.
+<Steps>
+  <Step title="Ingresos brutos">
+    Multiplicá el precio de la entrada por la cantidad de lugares. Si vendés todo, entran $500.000.
 
-<Info>
-  El porcentaje de comisión depende de la configuración de tu organización. Usá el valor que muestra la pantalla del evento.
-</Info>
+    Ese es el techo. Los pasos que siguen muestran qué se descuenta.
+  </Step>
+  <Step title="Comisión de Fint">
+    Fint cobra una comisión por cada pago registrado con éxito. En el ejemplo es del 5%, o sea $50 por entrada y $25.000 sobre el evento completo.
 
-### Elegí quién paga la comisión
+    Vos decidís si esa comisión sale de tu precio o la paga el comprador. Se elige en **Costo del servicio**, dentro de la configuración del evento:
 
-Podés trasladar la comisión al comprador. En la configuración del evento, el **Costo del servicio** tiene dos opciones:
+    <Tabs>
+      <Tab title="Incluido en la entrada">
+        La comisión queda dentro del precio. El comprador paga $1.000 y a vos te llegan $950.
+      </Tab>
+      <Tab title="Discriminado">
+        La comisión se muestra aparte, con el porcentaje que cargues. El comprador paga $1.050 ($1.000 de la entrada más $50 de costo del servicio) y tu entrada no pierde los $50.
+      </Tab>
+    </Tabs>
 
-- **Incluido en la entrada**: la comisión sale del precio. El comprador paga $1.000 y vos recibís $950.
-- **Discriminado**: la comisión se muestra aparte, con el porcentaje que cargues. El comprador paga $1.000 de la entrada más $50 de costo del servicio: **$1.050** en total.
+    <Info>
+      El porcentaje depende de la configuración de tu organización. Usá el valor que muestra la pantalla del evento.
+    </Info>
+  </Step>
+  <Step title="Comisión de Mercado Pago">
+    Mercado Pago cobra por cada venta, y cuanto antes quieras el dinero, más alta es la comisión. Estos son los valores de referencia para Buenos Aires, Chubut y Entre Ríos, para todos los medios de pago (tarjetas, efectivo, Cuotas sin Tarjeta y dinero en cuenta):
 
-La guía [Crear y publicar tu primer evento](/docs/guides/eventos-crear-publicar#4-configurar-la-experiencia-de-compra) muestra dónde se configura.
+    | Tenés el dinero disponible | Comisión |
+    | --- | --- |
+    | Al instante | 6,60% + IVA |
+    | A los 10 días | 4,61% + IVA |
+    | A los 18 días | 3,56% + IVA |
+    | A los 35 días | 1,56% + IVA |
 
-## 3. Costos fuera de Fint
+    En el ejemplo elegimos 35 días: son unos $18,88 por entrada. Los porcentajes cambian con el tiempo y según la provincia; consultá los vigentes en la [ayuda de Mercado Pago](https://www.mercadopago.com.ar/ayuda/33392).
+  </Step>
+  <Step title="Impuestos">
+    Según el tipo de organización y su situación ante ARCA, cada venta puede tener:
 
-Fint no cobra nada más. Pero según tu organización puede haber otros descuentos que vienen del procesador de pago, del banco o de los impuestos.
+    - **Retención de Ingresos Brutos**: en el ejemplo, 2% ($20 por entrada).
+    - **Impuesto a los débitos y créditos bancarios**: en el ejemplo, 0,6% ($6 por entrada).
 
-### Comisión del procesador de pago
+    Son valores aproximados. Tu contador te puede decir cuáles te alcanzan y con qué alícuota.
+  </Step>
+</Steps>
 
-Si cobrás con Mercado Pago, cada venta paga una comisión que depende de en cuántos días querés tener el dinero disponible. Esta es la tabla de referencia para Buenos Aires, Chubut y Entre Ríos:
+## El resultado
 
-<img src="/docs/images/eventos/mercado-pago-comisiones.png" alt="Comisiones de Mercado Pago por plazo de acreditación: 6,60% al instante, 4,61% a 10 días, 3,56% a 18 días y 1,56% a 35 días" />
-
-Los porcentajes cambian con el tiempo y según la provincia. Consultá los valores vigentes en la [ayuda de Mercado Pago](https://www.mercadopago.com.ar/ayuda/33392).
-
-<Tip>
-  Preguntale a tu procesador de pago cuáles son sus costos actuales y sumalos a tu cálculo antes de fijar el precio.
-</Tip>
-
-### Impuestos
-
-Según el tipo de organización y su situación ante ARCA, cada venta puede tener una retención de Ingresos Brutos y el impuesto a los débitos y créditos bancarios.
-
-Hoy las billeteras virtuales, como Mercado Pago, no aplican retenciones ni percepciones de Ganancias e IVA, así que no hace falta sumarlas.
-
-Con valores aproximados, para una organización alcanzada por los dos, sobre una entrada de $1.000 el impuesto a los débitos y créditos es de unos $6 y la retención de Ingresos Brutos, de unos $20.
-
-Estos importes no son una pérdida: quedan a tu favor y los podés usar en tu próxima declaración jurada.
-
-<Tip>
-  Consultá con tu contador qué impuestos alcanzan a tu organización.
-</Tip>
-
-## 4. La cuenta completa
-
-Con todo junto, esto es lo que te queda de una entrada de $1.000. Para Mercado Pago tomamos una comisión de 1,49% más IVA.
+Con todo junto, esto es lo que te queda de una entrada de $1.000 con la comisión incluida en el precio:
 
 | Concepto | Importe |
 | --- | --- |
 | Valor de la entrada | $1.000 |
 | Comisión de Fint (5%) | −$50 |
-| Comisión de Mercado Pago (1,49% + IVA) | −$18 |
-| Impuesto a los débitos y créditos | −$6 |
-| Retención de Ingresos Brutos | −$20 |
-| **Te queda** | **$906** |
+| Mercado Pago a 35 días (1,56% + IVA) | −$18,88 |
+| Impuesto a los débitos y créditos (0,6%) | −$6 |
+| Retención de Ingresos Brutos (2%) | −$20 |
+| **Te queda** | **$905,12** |
 
-Con esta cuenta podés decidir el precio con más datos: si querés recibir un monto neto, partí de ese número y sumá los costos. Y si preferís que el comprador cubra la comisión de Fint, elegí **Discriminado** en el costo del servicio.
+<Tip>
+  Si querés recibir un monto fijo por entrada, partí de ese número y sumale los costos. Y si preferís que el comprador cubra la comisión de Fint, elegí **Discriminado**.
+</Tip>
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Fint cobra algo más además de la comisión?">
+    No. La comisión por pago es el único costo de Fint. Lo demás depende de tu procesador de pago, tu banco y tu situación impositiva.
+  </Accordion>
+  <Accordion title="¿Los impuestos son plata que pierdo?">
+    No. Las retenciones y el impuesto a los débitos y créditos quedan a tu favor y los podés usar en tu próxima declaración jurada.
+  </Accordion>
+  <Accordion title="¿Tengo que sumar retenciones de Ganancias o IVA?">
+    Hoy las billeteras virtuales, como Mercado Pago, no aplican retenciones ni percepciones de Ganancias e IVA, así que no hace falta sumarlas.
+  </Accordion>
+  <Accordion title="¿Y si uso otro procesador de pago?">
+    La cuenta es la misma: reemplazá la comisión de Mercado Pago por la de tu procesador. Preguntale cuáles son sus costos y plazos de acreditación actuales.
+  </Accordion>
+</AccordionGroup>
 
 ## Próximos pasos
 
