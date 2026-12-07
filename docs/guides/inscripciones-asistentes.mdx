@@ -1,0 +1,160 @@
+---
+title: 'Inscripciones para asistentes de un evento'
+sidebarTitle: 'Asistentes de un evento'
+description: 'Cada asistente completa una ficha por su entrada: salud, menú, talleres o lo que necesites. Ves las respuestas en Fint y en la puerta al escanear'
+---
+
+A veces vender la entrada no alcanza: necesitás saber la obra social de cada chico, si alguien es celíaco, qué taller elige o a quién llamar si pasa algo. Con una inscripción para asistentes, cada persona que va al evento completa una ficha por su entrada, después de comprar. Las respuestas quedan en Fint y aparecen al escanear la entrada.
+
+No se crea ningún cliente y no se cobra nada: el cobro ya fue la entrada.
+
+En esta guía, el **Club Atlético Ribera** vende el **Campamento de Verano 2027** y le pide a cada acampante la **Ficha del acampante**: salud, alimentación, la actividad de la tarde (el kayak tiene 2 lugares), el talle de remera y un contacto de emergencia.
+
+## Antes de empezar
+
+- Tené activados **Eventos** e **Inscripciones** en **Configuración → Funcionalidades**. Si tu institución usa solo Eventos, **Inscripciones** aparece en el menú al activarla. Ver [Funcionalidades](/docs/guides/configuracion-funcionalidades).
+- Revisá que las entradas del evento pidan el nombre y el email de cada asistente, en **Pedido de información** ([ver cómo](/docs/guides/eventos-crear-publicar#5-definir-qué-información-pedir)). El email de cada entrada decide a quién le llega el aviso para completar la ficha.
+
+## Crear la inscripción
+
+<Steps>
+  <Step title="Elegí para quién es">
+    En **Inscripciones**, tocá **Crear inscripción**. Poné el nombre (por ejemplo, «Ficha del acampante») y, en **¿Para quién es?**, elegí **Asistentes de un evento**.
+
+    <Frame>
+      <img src="/docs/images/eventos/inscripcion-asistentes-crear.png" alt="Nueva inscripción, Paso 1 de 3: nombre Ficha del acampante y, en ¿Para quién es?, la opción Asistentes de un evento elegida, debajo de Clientes nuevos y Clientes existentes" />
+    </Frame>
+  </Step>
+  <Step title="Elegí qué asistentes">
+    En **¿Para qué asistentes?** elegís **Todos** o **Solo algunos**. Más abajo está la diferencia.
+
+    <Frame>
+      <img src="/docs/images/eventos/inscripcion-asistentes-para-quienes.png" alt="Nueva inscripción, Paso 2 de 3: ¿Para qué asistentes? con Todos elegido (Cualquiera que tenga una entrada, del evento que sea) y Solo algunos (Los que elijas)" />
+    </Frame>
+  </Step>
+  <Step title="Poné las fechas, si querés">
+    Con **Abrir en una fecha** y **Cerrar en una fecha** limitás cuándo se puede responder. Tocá **Crear inscripción** y se abre el editor.
+  </Step>
+</Steps>
+
+### Todos o solo algunos
+
+- **Todos**: cualquiera que tenga una entrada, del evento que sea. Las entradas que se vendan después también quedan incluidas.
+- **Solo algunos**: elegís los asistentes de una lista, que podés buscar y filtrar por evento o por tipo de entrada. Es una lista fija: las entradas que se vendan después no se suman solas.
+
+<Warning>
+  **Todos** incluye las entradas de todos tus eventos. Si tu institución tiene más de uno (por ejemplo, el campamento y la Peña de fin de año), elegí **Solo algunos** y marcá los asistentes del evento que corresponde. Si no, quien compró una entrada para la peña también recibe la ficha del acampante.
+</Warning>
+
+Para cambiar la lista después, en el editor abrí **⋯ → Editar detalles**. En **Detalles de la inscripción**, **Seleccionar** abre la lista de asistentes: marcalos (o usá **Seleccionar todos** con un filtro) y tocá **Seleccionar**. Hacelo también cuando se vendan entradas nuevas, para sumarlas.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-selector.png" alt="Detalles de la inscripción con Solo algunos elegido y la lista de asistentes abierta: buscador, Seleccionar todos, Filtrar y asistentes del Campamento de Verano 2027 con su email" />
+</Frame>
+
+## Armar la ficha
+
+El editor es el mismo de cualquier inscripción ([ver Armar el recorrido](/docs/guides/inscripciones-armar)). Fint arranca con una portada, un formulario de ejemplo («Tu elección», con la pregunta «¿Qué elegís?» en tarjetas) y el final **Inscripto**. Cambiale el nombre al formulario y cargá tus preguntas.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-recorrido.png" alt="Editor de la Ficha del acampante: Inicio Portada con descripción, Formulario Ficha del acampante y el final Inscripto, con el estado Sin publicar y el botón Publicar" />
+</Frame>
+
+En el formulario podés usar secciones, preguntas que aparecen según otra respuesta, opciones en **Tarjetas** con una descripción y [cupo por opción](/docs/guides/inscripciones-armar#cupo-por-opción). En el campamento, «Actividad de la tarde» va en tarjetas y el kayak tiene 2 lugares: cuando se ocupan, la opción dice **Sin lugares**.
+
+Lo que no se puede, porque quien responde no es un alumno:
+
+- Cobrar, asignar ítems ni poner etiquetas.
+- Guardar respuestas en los datos del alumno.
+
+Si quedó alguno de esos bloques, **Para publicar falta** te lo marca. Cuando esté lista, tocá **Publicar**. En el detalle vas a ver **Publicada · Para asistentes de un evento**.
+
+## Cómo les llega a los asistentes
+
+Después de publicar, cada compra nueva recibe un email **Completá Ficha del acampante** con el botón **Ver mis entradas**, que abre la ficha con su entrada.
+
+- El aviso va al email de cada entrada. Si una entrada no tiene email, va al de quien compró.
+- Quien tiene varias entradas con su email (por ejemplo, una mamá que cargó su email en las entradas de sus dos hijos) las ve todas juntas y completa una ficha por cada una.
+- Un asistente con su propio email recibe su propio aviso y ve solo su entrada.
+
+También podés compartir el link de la inscripción (**Copiar link**). Quien entra sin el aviso pone el **Código de tu entrada**, que está en la entrada, arriba del QR, y empieza con **TKT-**.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-codigo-celular.png" style={{ maxWidth: '320px', margin: '0 auto' }} alt="Ficha del acampante en el celular: campo Código de tu entrada con TKT-, la ayuda El código está en la entrada, arriba del QR, y el botón Continuar" />
+</Frame>
+
+**Avisar**, en el detalle de la inscripción, sirve para mandarles el aviso a quienes compraron antes de que la publicaras y todavía no respondieron. También les podés mandar el link por [Mensajería](/docs/guides/mensajeria): cada uno entra con el código de su entrada.
+
+## Lo que ve quien compra
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/eventos/videos/asistente-compra-y-completa-ficha.jpg" src="/docs/images/eventos/videos/asistente-compra-y-completa-ficha.mp4"></video>
+</Frame>
+
+Valeria compra dos entradas del campamento, una para Juan y otra para Emma, y carga los datos de cada uno como en cualquier evento. Puso su email en las dos entradas, así que el aviso le llega a ella.
+
+<Frame>
+  <img src="/docs/images/eventos/compra-datos-asistentes.png" alt="Compra del Campamento de Verano 2027 por 205.000 pesos: Información de los Asistentes con Juan Benítez (Acampante 8 a 12 años) y Emma Benítez (Acampante 13 a 16 años), los dos con el email de Valeria" />
+</Frame>
+
+Al abrir la ficha ve sus dos entradas, cada una con **Responder**.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-entradas.png" alt="Ficha del acampante del Club Atlético Ribera con Juan Benítez y Emma Benítez, cada uno con su tipo de entrada y el botón Responder" />
+</Frame>
+
+Cada ficha dice arriba de quién es (**FICHA DEL ACAMPANTE · JUAN BENÍTEZ**). Valeria la completa y toca **Enviar**.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-tarjetas.png" alt="Ficha de Juan: Alimentación en tarjetas con Sin restricciones elegida; Actividad de la tarde con Kayak Sin lugares, Fútbol y Arte y murales; Talle de remera y Contacto de emergencia" />
+</Frame>
+
+Al enviar ve el mensaje del final («¡Ficha completa!» en el ejemplo). En la lista, cada entrada respondida dice **Completa**, y **Ver** muestra lo que mandó. Cada entrada se responde una sola vez.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-todas-completas.png" alt="Ficha del acampante con Juan Benítez y Emma Benítez en estado Completa, cada uno con el botón Ver" />
+</Frame>
+
+<Note>
+  Si el evento vende adicionales que no son una persona (como la bolsa de dormir del campamento), pueden aparecer en la lista como **Entrada sin nombre**. No hace falta completarlas.
+</Note>
+
+## Ver las respuestas
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/eventos/videos/organizador-ve-fichas.jpg" src="/docs/images/eventos/videos/organizador-ve-fichas.mp4"></video>
+</Frame>
+
+En **Inscripciones**, la tarjeta lleva la etiqueta **Asistentes**. Al abrirla ves cuántos iniciaron y terminaron, cuántos lugares quedan en cada opción con cupo y una solicitud por entrada, con el nombre y el documento del asistente (no los de quien compró).
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-solicitudes.png" alt="Detalle de la Ficha del acampante: 8 iniciaron y 8 inscriptos, Actividad de la tarde con Kayak 2 de 2, Fútbol 4 y Arte y murales 2, y la lista de acampantes con su documento" />
+</Frame>
+
+Tocá una solicitud para ver sus respuestas. **Avisos a** es el email al que llegan los avisos de esa entrada. **Exportar** baja todas las respuestas a Excel.
+
+<Frame>
+  <img src="/docs/images/eventos/inscripcion-asistentes-solicitud.png" alt="Solicitud de Tomás Ferreyra, Inscripto: Avisos a laura.ferreyra@example.com y sus respuestas, entre ellas OSDE, alergia a la penicilina, Kayak, talle 10 y el contacto de emergencia" />
+</Frame>
+
+Las respuestas también quedan en la entrada. En **Eventos → Asistentes**, abrí la entrada: debajo de los datos del asistente aparece un bloque con el nombre de la inscripción y cada respuesta.
+
+<Frame>
+  <img src="/docs/images/eventos/entrada-ficha-acampante.png" alt="Detalle de la entrada de Emma Benítez en Eventos, Asistentes: el bloque Ficha del acampante con IAPOS, asma leve con inhalador, alimentación vegetariana, Arte y murales, talle S y el contacto de emergencia" />
+</Frame>
+
+En la puerta, al escanear la entrada con la [App de Admisión](/docs/guides/app-admision), el acomodador ve las mismas respuestas. Hacer ingresar a alguien no cambia lo que respondió.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Preguntas, tarjetas, secciones y cupos
+  </Card>
+  <Card title="Entradas y asistentes" icon="ticket" href="/docs/guides/eventos-entradas-ventas-asistentes">
+    Seguí las ventas y cada entrada
+  </Card>
+  <Card title="App de Admisión" icon="mobile" href="/docs/guides/app-admision">
+    Controlá el ingreso en la puerta
+  </Card>
+</CardGroup>

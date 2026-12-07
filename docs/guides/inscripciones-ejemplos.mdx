@@ -1,0 +1,197 @@
+---
+title: 'Ejemplos'
+description: 'Un jardín, un colegio y un instituto: recorridos reales, de lo mínimo a lo más completo, bloque por bloque'
+---
+
+Tres instituciones con necesidades distintas, y más de una inscripción en cada una. Todas se arman con los mismos bloques; lo que cambia es cuánto decide Fint solo y cuánto revisa una persona del colegio.
+
+## Jardín Los Girasoles: lo mínimo
+
+El jardín abre la inscripción a las salas de 3, 4 y 5 para el ciclo 2027. Quiere los datos del nene o la nena y de quien lo retira, cobrar la matrícula de $180.000 y nada más. La sala de 3 tiene solo dos lugares.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-recorrido-hd.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Recorrido del Jardín Los Girasoles: Inicio con portada, Formulario Datos de inscripción, Cobrar Matrícula 2027 — Nivel Inicial y final Inscripto" />
+</Frame>
+
+| Bloque | Qué hace y por qué |
+| --- | --- |
+| Inicio | Una portada con una imagen y dos líneas que explican qué se completa y que al final se paga desde el celular. |
+| Formulario «Datos de inscripción» | Nombre, apellido, DNI y fecha de nacimiento del alumno; nombre, apellido, email y teléfono del responsable; la **Sala** como selector de una opción, con cupo 2 en la de 3; y «¿Algo que debamos saber?» con la nota «Alergias, medicación, quién lo retira…». |
+| Cobrar «Matrícula 2027 — Nivel Inicial» | Vence a los 7 días. Como la sala de 3 tiene cupo, quien la eligió y no paga a tiempo libera el lugar para otra familia. El mensaje en pantalla lo dice: «Tenés 7 días para pagarla». |
+| Finalizar: Inscripto | Mensaje «¡Ya son parte del Jardín!» y un email de bienvenida propio. |
+
+La inscripción cierra sola el 26 de febrero. Cuando se ocuparon los dos lugares de la sala de 3, las familias siguientes la vieron como «Sin lugares» y eligieron otra sala.
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/girasoles-armar-recorrido.jpg" src="/docs/images/inscripciones/videos/girasoles-armar-recorrido.mp4"></video>
+</Frame>
+
+Este modelo te sirve si todas las familias siguen el mismo camino y lo único que necesitás es tener los datos y cobrar la reserva.
+
+### Sala de 3: turnos en tarjetas y talleres
+
+Para la sala de 3 el jardín armó una inscripción aparte, «Inscripción 2027 — Sala de 3». Ofrece tres turnos y solo la jornada completa tiene costo y lugares limitados. Además, cada familia puede anotar al nene o la nena en talleres optativos.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-sala3-recorrido.png" alt="Recorrido Inscripción 2027 — Sala de 3: Formulario Datos del alumno y Condición según ¿En qué turno va a ir?; la rama Jornada completa cobra la Matrícula 2027 — Jornada completa y termina en Inscripto, y En otro caso termina en Inscripto" />
+</Frame>
+
+| Bloque | Qué hace y por qué |
+| --- | --- |
+| Formulario «Datos del alumno» | Nombre, apellido, documento y email, y dos preguntas de **Tarjetas**. |
+| «¿En qué turno va a ir?» | Tarjetas de una opción, cada una con su horario: Mañana (de 8:15 a 12:15, entrada por calle Belgrano), Tarde (de 13:30 a 17:30) y Jornada completa (de 8:15 a 16:30, con almuerzo y siesta, con costo adicional). Jornada completa tiene cupo 4. |
+| «Talleres optativos» | Tarjetas con **Permitir elegir varias opciones**: Música («Los martes, con la seño Paula»), Inglés y Expresión corporal. No es obligatoria. |
+| Condición «Según ¿En qué turno va a ir?» | Solo la rama **Jornada completa** cobra. |
+| Jornada completa: Cobrar «Matrícula 2027 — Jornada completa» | $210.000. El ítem es de pago único, así sirve todo el tiempo que la inscripción está abierta. |
+| Finalizar: Inscripto | En las dos ramas. Mañana y Tarde quedan inscriptos al enviar el formulario. |
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-tarjetas-varias-opciones.png" alt="Editor del formulario con Talleres optativos en Tarjetas: Música con la descripción Los martes, con la seño Paula, Inglés sin descripción y una opción larga de expresión corporal con Llevar ropa cómoda, y Permitir elegir varias opciones marcada" />
+</Frame>
+
+En el detalle de la inscripción, la tarjeta «Jornada completa · 3 / 4» muestra cuántos lugares quedan, y los filtros por turno y por taller sirven para armar los grupos. Así lo ve una familia en el celular: [Lo que ve la familia](/docs/guides/inscripciones-familias#preguntas-de-tarjetas).
+
+Este modelo te sirve si las opciones necesitan una explicación (horarios, sedes, costos) o si solo algunas tienen cupo o se cobran.
+
+## Colegio San Martín: dos niveles, hermanos y entrevista
+
+El colegio admite alumnos para primaria y secundaria. En primaria inscribe directo; en secundaria pide documentación y hace una entrevista antes de confirmar la vacante. Los hermanos de alumnos del colegio pagan una matrícula menor ($200.000 en vez de $250.000), y a cada inscripto le asigna la cuota de su nivel.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-recorrido-hd.png" alt="Recorrido Admisión 2027 del Colegio San Martín: formulario, condición según Nivel con ramas Primaria, Secundaria y En otro caso; primaria asigna la cuota, etiqueta y cobra; secundaria pide documentación, manda un email y espera la aprobación, con ramas Si se aprueba y Si se rechaza" />
+</Frame>
+
+El formulario «Solicitud de admisión» tiene tres secciones: Alumno, Responsable y Escolaridad. En Escolaridad, el **Año** cambia según el **Nivel** (son dos preguntas, cada una con «Mostrar solo si…»), el **Turno** se guarda en el campo del alumno «Turno» y «Nombre del hermano» aparece solo si está marcada «¿Tiene hermanos en el colegio?».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-portal-escolaridad-condicionales-recorte.png" alt="Formulario público con la sección Escolaridad: Nivel Secundaria, Año 1.º año, Turno Tarde y la casilla ¿Tiene hermanos en el colegio? marcada" />
+</Frame>
+
+| Bloque | Qué hace y por qué |
+| --- | --- |
+| Condición «Según Nivel» | Separa primaria de secundaria. «En otro caso» lleva a un final porque todo camino necesita uno. |
+| Primaria: Asignar ítem «Cuota Primaria 2027» | La cuota mensual entra en las liquidaciones desde marzo. |
+| Primaria: Agregar etiqueta «Primaria 2027» y otra con un caso | Etiqueta del nivel para filtrar y comunicar, y «Hermanos» solo si marcó la casilla. |
+| Primaria: Cobrar con un caso | Si tiene hermanos, «Matrícula 2027 — hermanos»; si no, «Matrícula 2027». Vence en fecha fija el 15 de diciembre. |
+| Secundaria: Formulario «Documentación» | El último boletín y el DNI, como archivos. La familia los sube desde su seguimiento. |
+| Secundaria: Enviar email «Coordinemos la entrevista» | Va dentro del aviso de la aprobación, que llega justo después. |
+| Secundaria: Aprobación manual | La secretaría revisa los archivos, hace la entrevista y decide. Mientras, la familia ve «Recibimos la documentación». |
+| Si se aprueba | Cuota de secundaria, etiquetas y el cobro de la matrícula con el mismo caso de hermanos, a 10 días. |
+| Si se rechaza | Final Rechazado con el mensaje «No pudimos ofrecerte una vacante». |
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/sanmartin-condicion-y-cobro-con-casos.jpg" src="/docs/images/inscripciones/videos/sanmartin-condicion-y-cobro-con-casos.mp4"></video>
+</Frame>
+
+Este modelo te sirve si tenés varios niveles con reglas distintas, precios especiales para algunos casos o una parte de la admisión que necesita una decisión de alguien del colegio.
+
+### Pases de otro colegio: un informe que completa otra escuela
+
+Para los alumnos que llegan de otra escuela, el colegio armó «Pases de otro colegio 2027». Antes de decidir quiere un informe del colegio actual, y ese informe no lo completa la familia sino la secretaría de la otra escuela, con un [formulario externo](/docs/guides/inscripciones-formularios-externos).
+
+| Bloque | Qué hace y por qué |
+| --- | --- |
+| Inicio | Portada con la descripción: «Completá los datos y pedile a tu colegio actual el informe de pase: con eso revisamos la vacante». |
+| Formulario «Datos del alumno» | Tres secciones: Alumno, Responsable y Escolaridad, con «Colegio actual» y «Año al que ingresa». |
+| Formulario externo «Informe del colegio anterior» | Lo completa el colegio actual: quién completa el informe, «¿Adeuda materias?» (y «¿Cuáles?» si responde Sí), convivencia y conducta, y el boletín del último año como archivo. La inscripción espera esta respuesta. |
+| Mensaje en pantalla y email | La familia ve «Falta el informe de tu colegio actual» con el link para pasarle a la secretaría, y le llega el email «Pedile el informe a tu colegio actual». |
+| Aprobación manual | Con el informe a la vista, la secretaría del San Martín decide. |
+| Si se aprueba | Cobrar «Matrícula de ingreso 2027» ($250.000) y final Inscripto. |
+| Si se rechaza | Final Rechazado. |
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/sanmartin-externo-recorrido.jpg" src="/docs/images/inscripciones/videos/sanmartin-externo-recorrido.mp4"></video>
+</Frame>
+
+Este modelo te sirve cuando parte de la información la tiene otra persona: el colegio anterior, un médico o un docente que da una referencia.
+
+## Instituto Superior del Sur: carreras con cupo y reinscripción
+
+El instituto inscribe a tres carreras. Enfermería tiene tres vacantes y entrevista; Programación tiene un precio menor para el turno noche; Diseño pide un portfolio. Los menores de 18 tienen que sumar un responsable. Y quien todavía no quiere reservar la vacante puede decirlo.
+
+<Frame caption="Tocá la imagen para verla en grande.">
+  <img src="/docs/images/inscripciones/delsur-recorrido-completo-hd.png" alt="Recorrido Ingreso 2027 del Instituto Superior del Sur: condición ¿Querés reservar la vacante ahora? con Sí, No y En otro caso; en Sí, etiqueta Ingresantes 2027 y condición según Carrera con ramas Enfermería, Programación y Diseño, cada una con sus etiquetas, aprobaciones, cobros y finales; en No, Baja" />
+</Frame>
+
+El formulario «Datos del alumno» usa tres herramientas del formulario a la vez:
+
+- Una sección «Datos del responsable (menores de 18)» que se muestra solo si la fecha de nacimiento da una edad menor a 18 años.
+- La **Carrera** como selector de una opción, con cupo 3 en Enfermería.
+- **Turnos posibles** como selector con **Permitir elegir varias opciones**, que después decide el precio de Programación.
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-regla-por-edad-hd.png" alt="Sección Datos del responsable (menores de 18) con la regla se muestra solo si Fecha de nacimiento da una edad menor a 18 años" />
+</Frame>
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-cobro-con-casos-hd.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Cobrar de Programación con un caso: si Turnos posibles incluye Noche, Inscripción Programación 2027 turno noche; en otro caso, Inscripción Programación 2027" />
+</Frame>
+
+| Rama | Bloques |
+| --- | --- |
+| «¿Querés reservar la vacante ahora?» → No | Final Baja. Queda registrado que eligió no seguir. |
+| Sí → Enfermería | Etiqueta, aprobación manual con el mensaje «Te vamos a llamar para la entrevista»; si se aprueba, cobro que vence a los 3 días (si no paga, la vacante vuelve a quedar libre); si se rechaza, Rechazado. |
+| Sí → Programación | Etiqueta y cobro con un caso: si entre los turnos está Noche, el ítem del turno noche. Sin aprobación. |
+| Sí → Diseño | Etiqueta, un segundo formulario «Portfolio» (link y archivo), aprobación y cobro con fecha fija. |
+
+Son tres divisiones una dentro de otra (¿reserva? → carrera → aprobación), que es el máximo que permite el editor.
+
+### La reinscripción
+
+Para los alumnos que ya cursan, el instituto creó otra inscripción, «Reinscripción 2027», para **Estudiantes existentes**. Cada alumno entra con su documento, confirma sus datos, elige el turno del año que viene y paga la reinscripción. Si responde «No, pido la baja», termina en Baja.
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-reinscripcion-recorrido-hd.png" style={{ maxWidth: '500px', margin: '0 auto' }} alt="Recorrido Reinscripción 2027: formulario Confirmá tus datos, condición según ¿Continuás en 2027? con No, pido la baja hacia Baja y En otro caso hacia Cobrar Reinscripción 2027 y final Inscripto" />
+</Frame>
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/delsur-reinscripcion-desde-portal.jpg" src="/docs/images/inscripciones/videos/delsur-reinscripcion-desde-portal.mp4"></video>
+</Frame>
+
+Este modelo te sirve si tenés opciones con vacantes limitadas, caminos muy distintos según lo que elige cada uno o, además del ingreso, una reinscripción de los alumnos que ya tenés.
+
+### Reinscripción de segundo año, solo para quienes están al día
+
+Para pasar a segundo año, el instituto armó «Reinscripción 2027 · Segundo año» para **Estudiantes existentes**, con **Solo estudiantes con los pagos al día** prendido y 0 órdenes vencidas toleradas. Quien debe algo no llega al formulario: ve cuántas órdenes tiene vencidas y el botón **Ir a pagar** ([así lo ve](/docs/guides/inscripciones-familias#si-el-alumno-tiene-deuda)). Cuando paga, vuelve a entrar con su documento.
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-segundo-ano-recorrido.png" alt="Recorrido Reinscripción 2027 · Segundo año: Formulario Confirmación y Condición según ¿Seguís cursando en 2027?; la rama No, dejo de cursar termina en Baja y En otro caso sigue con el Formulario Turno 2027, Cobrar Reinscripción 2027 e Inscripto" />
+</Frame>
+
+| Bloque | Qué hace y por qué |
+| --- | --- |
+| Formulario «Confirmación» | «¿Seguís cursando en 2027?», con «Sí, sigo» y «No, dejo de cursar», y la nota «Si dejás, avisanos igual: liberamos tu lugar para otra persona». |
+| Condición | «No, dejo de cursar» termina en Baja. Los demás siguen. |
+| Formulario «Turno 2027» | «¿En qué turno vas a cursar?» en **Tarjetas**, cada una con el horario y la sede: Mañana y Tarde en la sede Centro, Noche en la sede Norte («Pensado para quienes trabajan»), con cupo 25. Y «¿Tenés materias previas de primer año?». |
+| Cobrar «Reinscripción 2027» | $45.000, vence a los 10 días. |
+| Finalizar: Inscripto | La reinscripción queda confirmada al pagar. |
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-portal-turno-tarjetas-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Formulario Turno 2027 de la Reinscripción 2027 · Segundo año en el celular: Mañana, Tarde y Noche en tarjetas con horario y sede, Noche elegida, la pregunta de materias previas y el botón Continuar" />
+</Frame>
+
+Este modelo te sirve si querés que la reinscripción sea también el momento de ponerse al día con los pagos.
+
+### Confirmar la vacante, sin cobro
+
+Si solo necesitás saber quién sigue el año que viene, no hace falta armar nada: una inscripción nueva para **Estudiantes existentes** ya viene con el formulario «Confirmación» y la pregunta «¿Confirmás tu vacante?». Quien responde «Sí, confirmo» termina en Inscripto; quien elige «No, pido la baja» termina en Baja. Publicala, compartí el link y cada alumno entra con su documento.
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/delsur-confirmar-vacante.jpg" src="/docs/images/inscripciones/videos/delsur-confirmar-vacante.mp4"></video>
+</Frame>
+
+En el detalle de la inscripción ves a cada alumno agrupado por cómo terminó: los que confirmaron en Inscriptos y los que pidieron la baja en Bajas. Si después querés cobrar la reserva, agregá un bloque Cobrar en la rama de los que confirman, como en la reinscripción de arriba.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Cada bloque en detalle
+  </Card>
+  <Card title="Publicar y compartir" icon="share-nodes" href="/docs/guides/inscripciones-publicar">
+    Duplicar una inscripción y copiar bloques
+  </Card>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Aprobar, cobrar y ver el cupo
+  </Card>
+</CardGroup>

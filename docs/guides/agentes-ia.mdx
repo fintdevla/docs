@@ -1,0 +1,157 @@
+---
+title: 'Conectar un agente de IA'
+description: 'Conectá Claude Code, Codex, Cursor u otro agente a Fint para que arme inscripciones, cree ítems y ordene etiquetas y campos por vos'
+---
+
+Si usás un agente de IA, como Claude Code, Codex, Cursor o Gemini, lo podés conectar a Fint y pedirle cosas con tus palabras: «armá la inscripción al taller de verano», «creá la matrícula de $45.000», «poné a Tomás en el turno mañana». El agente trabaja en las instituciones que vos elegís y todo lo que hace queda a tu nombre.
+
+## Qué puede hacer
+
+Con cualquier conexión, el agente puede ver y cambiar las inscripciones y los alumnos de las instituciones que le abriste:
+
+- Buscar alumnos y ver su ficha.
+- Ver tus inscripciones, sus solicitudes y en qué etapa está cada una.
+- Crear una inscripción y armar su recorrido: fechas, portada, preguntas, cobros, etiquetas, emails, aprobaciones y formularios que completa otra persona.
+- Publicar la inscripción, después de mostrarte qué cambia.
+- Corregir datos de la ficha de un alumno.
+
+Al conectarlo podés sumarle tres permisos:
+
+- **Gestionar ítems**: ver borradores, crear y editar ítems de pago único, activarlos y volver a pasarlos a borrador.
+- **Administrar campos de alumnos**: crear, editar, activar o desactivar campos personalizados de alumnos y sus opciones.
+- **Administrar etiquetas**: crear y editar etiquetas y grupos, y asignar o quitar una etiqueta a un alumno.
+
+Aprobar o rechazar solicitudes y registrar pagos se hace desde el admin.
+
+## Conectarlo
+
+<Steps>
+  <Step title="Abrí Configuración → Agentes">
+    Está en el bloque **Conexiones** del menú de Configuración. Se abre **Conectar tu agente**.
+  </Step>
+  <Step title="Copiá el prompt">
+    Tocá **Copiar prompt** y pegalo en tu agente, en cualquier proyecto. El agente se configura solo: no hay ninguna clave para copiar.
+  </Step>
+  <Step title="Iniciá sesión y elegí instituciones y permisos">
+    El agente abre una pantalla de Fint en tu navegador. Si no tenés la sesión abierta, primero iniciás sesión. Elegí a qué instituciones le das acceso y qué permisos le sumás, y tocá **Permitir**.
+  </Step>
+  <Step title="Volvé a tu agente">
+    El navegador vuelve a tu agente, que termina de conectarse. La conexión aparece en **Agentes conectados**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-modal-girasoles.png" alt="Ventana Conectar tu agente con los logos de Claude, Codex, Cursor, Gemini y Grok, los pasos Copiá el prompt, Pegalo en tu agente e Iniciá sesión, y el botón Copiar prompt" />
+</Frame>
+
+## La pantalla de permiso
+
+La pantalla dice qué va a poder hacer el agente: «Va a poder ver y cambiar las inscripciones y los alumnos de las instituciones que elijas. Lo que haga queda a tu nombre.».
+
+- En **Instituciones** elegís **Todas mis instituciones** (incluye las que sumes después) o **Solo las que elija**, y marcás cuáles.
+- En **Permisos** marcás los permisos extra que le das.
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-permiso.png" alt="Pantalla de permiso con Instituciones: Solo las que elija, Instituto Belgrano marcado; Permisos: Gestionar ítems marcado, Administrar campos de alumnos y Administrar etiquetas sin marcar; botones Cancelar y Permitir" />
+</Frame>
+
+El agente actúa con tu rol de cada momento. Si dejás de ser administrador de una institución, o te sacan de ella, el agente deja de poder trabajar ahí.
+
+## Antes de cambiar algo, te pregunta
+
+El agente no aplica un cambio sin mostrártelo. Primero prepara el cambio y te cuenta qué va a pasar, por ejemplo «Se podrá elegir en nuevos bloques de cobro» al activar un ítem, o «Se incorporará un campo a la ficha de alumnos de la institución». Recién cuando le decís que sí, lo aplica. Si pasan más de 15 minutos, la vista previa vence y el agente tiene que volver a prepararlo.
+
+Publicar una inscripción también va en dos pasos: el agente te muestra qué cambia desde la última publicación y solo publica si confirmás. Como cuando publicás vos, quien ya empezó sigue con la versión que tenía.
+
+## Crear una inscripción con tu agente
+
+Contale al agente qué querés con tus palabras, como se lo dirías a alguien del colegio. Crea la inscripción, arma el recorrido y, antes de terminar, revisa que no falte nada para publicar. Después la podés abrir en el admin y seguir cambiándola vos.
+
+Estos son pedidos reales al **Jardín Los Girasoles** y lo que hizo el agente con cada uno.
+
+### 1. La inscripción y sus preguntas
+
+> «Armame la inscripción a la Colonia de verano 2027 del jardín: que pida fecha de nacimiento, la sala (3, 4 o 5), quién lo retira y su teléfono. Abre el 1 de diciembre y cierra el 20.»
+
+El agente revisó que no hubiera otra con ese nombre y creó **Colonia de verano 2027** para alumnos nuevos, con las fechas y una portada. La inscripción nace con el formulario **Datos del alumno** (nombre, apellido, documento y email); ahí sumó la fecha de nacimiento (guardada en la ficha del alumno), la sala para elegir de una lista, quién lo retira y el teléfono. Primero había cargado el teléfono como texto libre: Fint le avisó que esa pregunta parecía pedir un teléfono y la cambió al tipo **Teléfono**. Después te mostró que se publicaba por primera vez y, cuando dijiste que sí, la publicó y te pasó el link.
+
+### 2. Cobros y opciones en tarjetas
+
+> «Sumale el cobro: matrícula de $45.000 a 7 días, y a los de jornada completa también el almuerzo de $30.000. Que elijan la jornada con tarjetas.»
+
+Buscó los ítems de la matrícula y del almuerzo, agregó la pregunta **Jornada** en tarjetas con una descripción en cada opción, el cobro de la matrícula con 7 días para pagar y una condición según la jornada, con el cobro del almuerzo solo en **Jornada completa**. Cada camino termina en **Inscripto**. Antes de publicar te listó los cambios: la pregunta nueva, los cobros y la condición.
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-crea-colonia-portal.png" style={{ maxWidth: '320px', margin: '0 auto' }} alt="Formulario de la Colonia de verano 2027 en el celular: fecha de nacimiento, Sala para elegir, ¿Quién lo retira? con su aclaración, teléfono con código de país y Jornada en tarjetas: Media jornada, de 9 a 13 h, y Jornada completa, de 9 a 17 h con almuerzo" />
+</Frame>
+
+### 3. Un formulario que completa otra persona
+
+> «Agregá un formulario para que el pediatra complete el apto médico con el certificado firmado. Que la inscripción lo espere.»
+
+Agregó un **Formulario externo** «Apto médico» con el nombre del médico, su matrícula, si está apto para actividades acuáticas y el certificado como archivo. La inscripción espera a que lo completen: la familia ve «Falta el apto médico» con el link para pasarle al pediatra, y recibe el mismo link por email.
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-crea-colonia-recorrido.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Recorrido de la Colonia de verano 2027 armado por el agente: portada, Datos del alumno, Formulario externo Apto médico, Cobrar matrícula, Condición según Jornada con Cobrar almuerzo en Jornada completa, y el final Inscripto en cada camino" />
+</Frame>
+
+### 4. Aprobación con dos caminos
+
+> «Armá la preinscripción a Sala de 2: datos del chico y del responsable, que la aprobemos nosotros; si la aprobamos cobrá la reserva de $60.000 y mandá un mail de bienvenida; si no, avisales que no hay vacante.»
+
+Creó **Preinscripción Sala de 2 · 2027** con la fecha de nacimiento, los datos del responsable (guardados en su ficha) y «¿Tiene hermanos en el jardín?» en tarjetas. Después sumó una **Aprobación manual**: si se aprueba, cobra la reserva y manda el email «¡Bienvenidos a Sala de 2!»; si se rechaza, manda un email y termina en **Rechazado**.
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-crea-preinscripcion-recorrido.png" style={{ maxWidth: '420px', margin: '0 auto' }} alt="Recorrido de la Preinscripción Sala de 2 armado por el agente: Datos del alumno, Aprobación manual; si se aprueba, Cobrar Reserva de vacante, email ¡Bienvenidos a Sala de 2! e Inscripto; si se rechaza, Enviar email y Rechazado" />
+</Frame>
+
+También arma inscripciones para alumnos existentes, por ejemplo una reinscripción para los alumnos que le nombres. Puede crear una para asistentes de un evento si tenés Eventos activado; a qué entradas les toca lo elegís vos desde el admin ([ver cómo](/docs/guides/inscripciones-asistentes)).
+
+<Info>
+  Publicar siempre pide tu confirmación. El agente te muestra qué cambia y solo publica cuando le decís que sí.
+</Info>
+
+## Ejemplos de pedidos
+
+<AccordionGroup>
+  <Accordion title="«¿Qué alumnos tenemos con apellido Gómez?»">
+    El agente busca en tus alumnos y te devuelve la lista, con el nombre y el número de cada uno.
+  </Accordion>
+  <Accordion title="«Creá un ítem “Matrícula Taller de verano 2027” de $45.000 y activalo»">
+    Con el permiso **Gestionar ítems**, prepara el ítem en borrador, te lo muestra y lo crea. Después prepara la activación y la aplica cuando confirmás. Sin el permiso, te avisa que tenés que volver a conectarlo y marcar **Gestionar ítems**.
+  </Accordion>
+  <Accordion title="«Armá un grupo “Taller de verano” con “Turno mañana” y “Turno tarde”, y poné a Tomás Herrera en turno mañana»">
+    Con **Administrar etiquetas**, crea el grupo y las dos etiquetas, y le asigna la etiqueta al alumno. Cada paso te lo muestra antes.
+  </Accordion>
+  <Accordion title="«Agregá a la ficha un campo “Talle de remera” con S, M y L»">
+    Con **Administrar campos de alumnos**, crea el campo con sus opciones. Si después le pedís cambiar una opción que ya usaron, te avisa que hay valores guardados.
+  </Accordion>
+</AccordionGroup>
+
+## Ver lo que hizo
+
+Los cambios que hace un agente quedan a tu nombre, con fecha y hora. En la ficha de un ítem, **Historial de cambios del agente** muestra cada creación, edición y cambio de estado, con el valor anterior y el nuevo.
+
+<Frame>
+  <img src="/docs/images/inscripciones/agente-historial-item.png" alt="Ficha del ítem Matrícula Taller de verano 2027 con el Historial de cambios del agente: cambio de estado de Borrador a Activo, edición del importe de 45.000 a 48.000 y la creación" />
+</Frame>
+
+## Desconectarlo
+
+En **Configuración → Agentes**, cada conexión de **Agentes conectados** muestra a qué instituciones accede, qué permisos tiene y cuándo se usó por última vez. Tocá **Desconectar** y el agente pierde el acceso en el momento.
+
+Para cambiar las instituciones o los permisos de un agente, desconectalo y volvé a conectarlo eligiendo lo nuevo.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Inscripciones" icon="clipboard-list" href="/docs/guides/inscripciones">
+    Qué es y cómo funciona
+  </Card>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Los bloques que usa el agente
+  </Card>
+  <Card title="Miembros y roles" icon="users" href="/docs/guides/miembros-y-roles">
+    Quién puede administrar cada institución
+  </Card>
+</CardGroup>

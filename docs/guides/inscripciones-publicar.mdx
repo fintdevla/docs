@@ -1,0 +1,128 @@
+---
+title: 'Publicar y compartir'
+description: 'Publicá la inscripción, compartí el link y cambiala después sin afectar a quienes ya empezaron'
+---
+
+Mientras armás, la inscripción está **Sin publicar** y el link no recibe solicitudes. Cuando el recorrido está completo, tocá **Publicar**: vas a ver «Publicamos la inscripción» y el estado pasa a **Publicada**.
+
+## Lo que hace falta para publicar
+
+Si algo falta, **Publicar** abre la lista **Para publicar falta** y el lienzo marca el lugar del problema (por ejemplo, «Falta el final» o «Elegí un ítem» en un cobro).
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-publicar-falta.png" alt="Lista Para publicar falta con tres problemas: el primer formulario tiene que pedir un email, hay un camino que no termina en un final y falta elegir el ítem de un cobro; en el lienzo, Cobrar dice Elegí un ítem y abajo Falta el final" />
+</Frame>
+
+Estos son los mensajes y qué hacer con cada uno:
+
+| Mensaje | Qué revisar |
+| --- | --- |
+| El recorrido tiene que empezar con un formulario. | El primer bloque después de Inicio tiene que ser un Formulario. |
+| El primer formulario tiene que pedir el nombre y el apellido del alumno, siempre visibles y obligatorios. | Preguntas guardadas en «Alumno · Nombre» y «Alumno · Apellido», obligatorias y sin «Mostrar solo si…». |
+| El primer formulario tiene que pedir un email (del alumno o del responsable), siempre visible y obligatorio. | Una pregunta guardada en «Alumno · Email» o «Responsable · Email», obligatoria y siempre visible. |
+| Los datos del alumno y del responsable se piden en el primer formulario. | Movés esas preguntas al primer formulario. |
+| El primer formulario lo completa quien se inscribe: no puede ser un formulario externo. | Poné el [formulario externo](/docs/guides/inscripciones-formularios-externos) después del primer formulario. |
+| Lo que se responde en un formulario externo no se guarda en datos del alumno. | En las preguntas del formulario externo, elegí **Formulario** en **Guardar la respuesta en**. |
+| «Correo» guarda email: tiene que ser una pregunta de ese tipo. | La pregunta que guarda un dato de la ficha tiene que ser del mismo tipo: el email, de tipo Email; la fecha de nacimiento, de tipo Fecha. |
+| Hay un camino que no termina en un final. | Cada rama, incluida «En otro caso», necesita un Finalizar. |
+| Falta elegir el ítem de un cobro o de una asignación. | Un Cobrar o un Asignar ítem sin ítem, o un caso sin ítem. |
+| Falta elegir la etiqueta a agregar. | Un Agregar etiqueta sin etiqueta. |
+| Un caso mira una pregunta que no se hizo antes. | El caso usa una pregunta que no está en un formulario anterior de ese camino. |
+| Una condición mira una pregunta que no se hizo antes. | Lo mismo, en una Condición. |
+| Un email no tiene asunto o contenido. | Completá el bloque Enviar email. |
+| Un aviso al alumno no tiene asunto o contenido. | Completá el email de un cobro, una aprobación o un final, o apagalo. |
+
+Las inscripciones para alumnos existentes no necesitan pedir nombre, apellido ni email: esos datos ya están en la ficha.
+
+## Compartir el link
+
+Copiá el link con **Copiar link**, desde la tarjeta de la inscripción en el listado o desde su detalle. Mientras la inscripción está publicada y abierta, cualquiera con el link puede empezar una solicitud.
+
+Si pusiste **Abrir en una fecha**, antes de ese día el link muestra «Las inscripciones abren el …». Después del cierre, o si la archivás, muestra «Las inscripciones cerraron.». En los dos casos, quienes ya empezaron pueden terminar.
+
+## Cambiar una inscripción publicada
+
+Podés seguir editando una inscripción publicada. Los cambios se guardan como borrador: el estado pasa a **Cambios sin publicar** y, si pasás el mouse por encima, ves la lista de lo que cambió desde la última publicación.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-cambios-sin-publicar.png" alt="Editor de una inscripción publicada con el estado Cambios sin publicar y la lista Desde la última publicación: Cambió Cobrar Matrícula 2027 — Nivel Inicial" />
+</Frame>
+
+- **Publicar** pone los cambios en el link. Quien empiece desde ese momento ve la versión nueva.
+- **⋯ → Descartar cambios** vuelve exactamente a lo publicado.
+
+<Info>
+  Cada solicitud sigue con la versión con la que empezó. Si cambiás el ítem de un cobro o agregás una pregunta, las familias que ya estaban en camino siguen con el recorrido anterior hasta terminar.
+</Info>
+
+## Historial de versiones
+
+Cada vez que publicás, Fint guarda esa versión. Para verlas, abrí el menú **⋯** del editor y elegí **Versiones**. Cada una muestra la fecha, quién la publicó y, al desplegarla, qué cambió respecto de la anterior. La que está publicada ahora tiene un punto verde.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-versiones-panel.png" alt="Panel Versiones de la Inscripción 2027 — Sala de 3 con siete publicaciones de Mariana Quiroga; una desplegada con sus cambios, Cambió la pregunta ¿En qué turno va a ir? y Cambió Cobrar: Matrícula 2027 — Jornada completa, y el botón Restaurar" />
+</Frame>
+
+Para volver a una versión anterior:
+
+<Steps>
+  <Step title="Tocá Restaurar">
+    En la versión que querés recuperar. El aviso **Restaurar versión** te recuerda que el borrador pasa a ser esa versión y que los cambios sin publicar se pierden.
+  </Step>
+  <Step title="Revisá el borrador">
+    El editor queda en **Cambios sin publicar**, con la lista de lo que cambia. El link sigue mostrando lo que estaba publicado: nada cambia para las familias todavía.
+  </Step>
+  <Step title="Publicá">
+    Tocá **Publicar**. Desde ese momento quien empieza ve la versión restaurada, que queda en el historial como una publicación nueva.
+  </Step>
+</Steps>
+
+Restaurar trae el recorrido y el nombre. Las fechas, para quién es, la regla de pagos al día y la portada quedan como están ahora. Las familias que ya estaban en camino siguen con la versión con la que empezaron.
+
+<Tip>
+  Antes de publicar una versión vieja, abrí sus cobros y sus asignaciones y fijate que los ítems sigan existiendo y vigentes.
+</Tip>
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/girasoles-restaurar-version.jpg" src="/docs/images/inscripciones/videos/girasoles-restaurar-version.mp4"></video>
+</Frame>
+
+## Duplicar, archivar y eliminar
+
+Desde el menú **⋯** de cada tarjeta:
+
+- **Duplicar** abre **Duplicar inscripción** con el nombre «Copia de …» y los mismos detalles (para quién es, a qué estudiantes, la regla de pagos al día y las fechas, que podés cambiar). Copia el recorrido y la portada, y queda como borrador, sin solicitudes. Sirve para un segundo llamado o para el año que viene.
+- **Archivar** la saca del listado y deja de recibir inscripciones; quienes ya empezaron pueden terminar. Para verla, filtrá **Estado → Archivada**. **Desarchivar** la devuelve.
+- **Eliminar** la borra.
+
+
+## Copiar y pegar bloques
+
+Para reusar un bloque, hacé clic derecho sobre él y elegí **Copiar bloque**. Después, en esta u otra inscripción de la misma institución:
+
+- Tocá un **+**: el panel **Agregar bloque** muestra arriba **Copiado al portapapeles** con el bloque copiado.
+- O hacé clic derecho sobre un bloque y elegí **Pegar y reemplazar**: lo que tenía configurado se pierde.
+
+Lo copiado dura una hora. Las condiciones y las aprobaciones no se copian, porque arrastran todo lo que tienen adentro. Si pegás un bloque con casos en otra inscripción, revisá que los casos miren preguntas de ese formulario.
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/delsur-duplicar-y-pegar-bloque.jpg" src="/docs/images/inscripciones/videos/delsur-duplicar-y-pegar-bloque.mp4"></video>
+</Frame>
+
+## Moverse por el lienzo
+
+Con los botones de abajo a la derecha alejás, acercás o volvés al 100 % tocando el porcentaje. También hacés zoom con Ctrl o ⌘ + scroll, o pellizcando el trackpad. Para moverte, usá el scroll o arrastrá el fondo.
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Quién empezó y en qué etapa está
+  </Card>
+  <Card title="Lo que ve la familia" icon="mobile-screen" href="/docs/guides/inscripciones-familias">
+    El link, el seguimiento y el pago
+  </Card>
+  <Card title="Armar el recorrido" icon="diagram-project" href="/docs/guides/inscripciones-armar">
+    Bloques, preguntas y avisos
+  </Card>
+</CardGroup>

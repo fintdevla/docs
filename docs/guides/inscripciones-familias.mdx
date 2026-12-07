@@ -1,0 +1,150 @@
+---
+title: 'Lo que ve la familia'
+description: 'El formulario público, la pantalla de seguimiento, el pago, los avisos por email y el portal del alumno'
+---
+
+La familia no necesita usuario ni contraseña. Abre el link, completa el formulario y desde ahí sigue cada etapa: paga, sube la documentación o espera la respuesta. Todo pasa en una sola tarjeta con el nombre de la inscripción y del alumno arriba, y funciona igual en la computadora y en el celular.
+
+<Frame>
+  <video controls muted playsInline poster="/docs/images/inscripciones/videos/girasoles-familia-tarjetas-celular.jpg" style={{ maxWidth: '300px', margin: '0 auto', display: 'block' }} src="/docs/images/inscripciones/videos/girasoles-familia-tarjetas-celular.mp4"></video>
+</Frame>
+
+## El formulario
+
+Si la inscripción tiene portada, el link abre con la imagen, el nombre, la descripción y el botón **Iniciar inscripción**. Después vienen las preguntas del primer formulario, con las secciones y las preguntas que aparecen según lo que va respondiendo.
+
+<CardGroup cols={2}>
+  <Frame>
+    <img src="/docs/images/inscripciones/girasoles-portal-portada-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Portada de la Inscripción 2027 — Nivel Inicial en el celular, con la imagen de girasoles, la descripción y el botón Iniciar inscripción" />
+  </Frame>
+  <Frame>
+    <img src="/docs/images/inscripciones/girasoles-portal-formulario-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Formulario Datos de inscripción en el celular, con nombre, apellido y DNI del alumno, fecha de nacimiento y datos del responsable" />
+  </Frame>
+</CardGroup>
+
+El botón del final cambia según lo que viene después:
+
+- **Continuar**, cuando después puede haber otro paso, como un pago u otro formulario.
+- **Enviar inscripción**, cuando es lo último que completa.
+- **Enviar**, en una reinscripción de alumnos existentes o en una inscripción para asistentes.
+
+Si falta responder alguna pregunta obligatoria, arriba aparece «Hay N respuestas para revisar», con un link a cada una, y debajo de cada pregunta «Esta pregunta es obligatoria.».
+
+### Preguntas de tarjetas
+
+En una pregunta de **Tarjetas**, cada opción es una tarjeta con su descripción. Se toca la tarjeta entera para elegirla. Si la pregunta permite varias opciones, cada tarjeta tiene una casilla y se pueden marcar varias.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-portal-tarjetas-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Formulario en el celular con ¿En qué turno va a ir? en tarjetas, Tarde elegida, y Talleres optativos en tarjetas con casillas, con una opción larga marcada, y el botón Continuar" />
+</Frame>
+
+### Opciones sin lugares
+
+Las opciones que ya no tienen cupo aparecen con «Sin lugares» y no se pueden elegir, tanto en un selector como en tarjetas. Si alguien envía justo cuando se ocupó el último lugar, ve «Ya no quedan lugares en esa opción. Elegí otra.».
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-portal-tarjeta-sin-lugares.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Formulario de la Inscripción 2027 — Sala de 3 en el celular con la tarjeta Jornada completa apagada y la leyenda Sin lugares" />
+</Frame>
+
+## La pantalla de seguimiento
+
+Al enviar, la familia pasa a la pantalla de su solicitud, que muestra la etapa en la que está con el mensaje que configuraste para esa etapa:
+
+- **Falta el pago**: el mensaje, el importe y el botón **Pagar**.
+- Un nuevo **Formulario**: las preguntas, por ejemplo para subir la documentación, y el botón para enviarlas.
+- Un **Formulario externo**: el link para pasarle a otra persona, con el botón **Copiar**. Ver [Formularios externos](/docs/guides/inscripciones-formularios-externos).
+- **Espera aprobación**: el mensaje de que la estás revisando. No tiene que hacer nada.
+- **Un final**: el mensaje de Inscripto, Rechazado o Baja.
+- **Venció el pago**: «Se venció el plazo para pagar».
+
+<CardGroup cols={2}>
+  <Frame>
+    <img src="/docs/images/inscripciones/sanmartin-externo-familia-pago.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Seguimiento de Lucía Benítez: ¡Hay vacante! Falta la matrícula, pagá la matrícula para reservar el lugar, 250.000 pesos y el botón Pagar" />
+  </Frame>
+  <Frame>
+    <img src="/docs/images/inscripciones/girasoles-portal-inscripto-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Seguimiento de Lucía Paredes en la Inscripción 2027 — Sala de 3: ¡Tu inscripción está confirmada! Ya sos parte de Jardín Los Girasoles" />
+  </Frame>
+</CardGroup>
+
+### El pago
+
+Al tocar **Pagar** va a la pantalla de pago:
+
+- Si el pago se aprueba, ve «Pago realizado con éxito» y, con **Volver a inicio**, regresa a su seguimiento. Si el pago todavía se está acreditando, el seguimiento muestra «Recibimos tu pago · Lo estamos acreditando» y se actualiza solo en unos segundos. Después aparece la etapa siguiente.
+- Si el pago no pasa, ve «No pudimos procesar el pago». Al volver, el seguimiento sigue con el botón **Pagar** para intentar de nuevo.
+
+En algunos casos, en lugar del botón, la pantalla dice «Te mandamos el link para pagar a …»: el pago se hace desde ese link.
+
+## Los avisos por email
+
+En cada cobro, aprobación y final le llega un email con el texto que configuraste (o el de siempre) y el botón **Ir a mi portal**. Si en el camino hay un bloque **Enviar email**, su contenido va dentro del aviso de la etapa siguiente. Ver [Avisos y mensajes en pantalla](/docs/guides/inscripciones-armar#avisos-y-mensajes-en-pantalla).
+
+## El portal del alumno
+
+Con **Ir a mi portal** el alumno entra a su portal, que tiene cuatro secciones:
+
+- **Inicio**: sus inscripciones y en qué etapa está cada una. Si tiene un formulario pendiente, lo ve como «Tenés un formulario para completar», con el botón **Completar**.
+- **Pagos**: las órdenes de sus inscripciones, pagadas o pendientes. Si debe algo, **Ir a pagar** lo lleva al [portal de pagos](/docs/guides/portal-contacto) de su responsable.
+- **Perfil**: su nombre, documento y fecha de nacimiento. Si algún dato está mal, tiene que avisarle a la institución.
+- **Ayuda**: cómo contactar a la institución.
+
+<CardGroup cols={2}>
+  <Frame>
+    <img src="/docs/images/inscripciones/girasoles-alumno-inicio.png" alt="Portal del alumno de Valentina Montes, Inicio: Hola, Valentina, con la inscripción terminada en ¡Ya son parte del Jardín!" />
+  </Frame>
+  <Frame>
+    <img src="/docs/images/inscripciones/delsur-portal-alumno-pagos.png" alt="Portal del alumno, Pagos: la orden de la inscripción Ingreso 2027 por 85.000 pesos, pagada" />
+  </Frame>
+</CardGroup>
+
+## La reinscripción de alumnos actuales
+
+En una inscripción para **Estudiantes existentes**, el link no pide los datos de cero:
+
+<Steps>
+  <Step title="El alumno escribe su documento">
+    El link muestra el campo **Documento**: «Es para quienes ya son alumnos. Con tu documento te mostramos el formulario.». Toca **Continuar**. Si el documento no es de un alumno de la institución, ve «No encontramos un alumno con ese documento.».
+
+    <Frame>
+      <img src="/docs/images/inscripciones/delsur-portal-documento-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Link de la Reinscripción 2027 del Instituto Superior del Sur en el celular, con el campo Documento, la aclaración Es para quienes ya son alumnos y el botón Continuar" />
+    </Frame>
+  </Step>
+  <Step title="Ve sus datos y responde lo nuevo">
+    Las preguntas que se guardan en un dato del alumno le llegan con lo que ya tiene cargado, como texto. Responde las demás, por ejemplo si continúa el año que viene y en qué turno, y toca **Enviar** o **Continuar**.
+
+    <Frame>
+      <img src="/docs/images/inscripciones/delsur-portal-reinscripcion-celular.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Formulario Confirmá tus datos de la Reinscripción 2027 de Valentina Sosa, con ¿Continuás en 2027? para elegir y su nombre, documento, email, teléfono y fecha de nacimiento ya cargados" />
+    </Frame>
+  </Step>
+  <Step title="Sigue el recorrido">
+    Desde ahí, igual que cualquier solicitud: paga, espera la aprobación o termina en Inscripto o en Baja.
+  </Step>
+</Steps>
+
+Para que les llegue, compartí el link de la reinscripción (lo copiás con **Copiar link**), por ejemplo con un comunicado desde [Mensajería](/docs/guides/mensajeria).
+
+### Si el alumno tiene deuda
+
+Si la inscripción pide [solo alumnos al día](/docs/guides/inscripciones-armar#solo-alumnos-al-día) y el alumno tiene más órdenes vencidas que las que toleraste, después de escribir su documento no ve el formulario. Ve «Para inscribirte tenés que estar al día con tus pagos», cuántas órdenes tiene vencidas y el botón **Ir a pagar**, que lo lleva al portal de pagos con esas órdenes. Cuando se pone al día, vuelve a entrar al link con su documento y sigue normalmente.
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-portal-alumno-con-deuda.png" style={{ maxWidth: '360px', margin: '0 auto' }} alt="Reinscripción 2027 · Segundo año en el celular: Para inscribirte tenés que estar al día con tus pagos. Tenés 2 órdenes de pago vencidas. Cuando te pongas al día, volvé a entrar con tu documento, y el botón Ir a pagar" />
+</Frame>
+
+<Frame>
+  <video controls muted playsInline poster="/docs/images/inscripciones/videos/delsur-alumno-con-deuda.jpg" style={{ maxWidth: '300px', margin: '0 auto', display: 'block' }} src="/docs/images/inscripciones/videos/delsur-alumno-con-deuda.mp4"></video>
+</Frame>
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Lo que ves vos del otro lado
+  </Card>
+  <Card title="Ejemplos" icon="school" href="/docs/guides/inscripciones-ejemplos">
+    Recorridos completos
+  </Card>
+  <Card title="Portal de pagos" icon="wallet" href="/docs/guides/portal-contacto">
+    Dónde paga el responsable
+  </Card>
+</CardGroup>

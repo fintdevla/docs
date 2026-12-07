@@ -1,0 +1,235 @@
+---
+title: 'Armar el recorrido'
+description: 'Creá la inscripción, armá el formulario y sumá los bloques que cobran, asignan, avisan y deciden'
+---
+
+El recorrido se arma en un lienzo: cada bloque es un paso y el **+** entre dos bloques agrega uno nuevo en ese lugar. Todo se guarda solo mientras editás (vas a ver **Guardando…** arriba a la derecha) y nada le llega a las familias hasta que publicás.
+
+## Crear la inscripción
+
+Tocá **Crear inscripción**, arriba a la derecha en **Inscripciones**. Se abre **Nueva inscripción**, que te pregunta lo justo en dos o tres pasos.
+
+<Steps>
+  <Step title="Nombre y para quién es">
+    El nombre es el que ve la familia, por ejemplo «Inscripción 2027 — Nivel Inicial». En **¿Para quién es?** elegí **Estudiantes nuevos**, **Estudiantes existentes** o, si tu institución tiene Eventos, **Asistentes de un evento**. Esto no se cambia después. Tocá **Siguiente**.
+
+    <Frame>
+      <img src="/docs/images/inscripciones/crear-paso-1-para-quien.png" alt="Nueva inscripción, paso 1 de 3: el nombre Reinscripción 2027 · Segundo año y ¿Para quién es? con Estudiantes existentes elegido" />
+    </Frame>
+  </Step>
+  <Step title="A quiénes, si son existentes o asistentes">
+    En **¿Para qué estudiantes?** elegí **Todos** o **Solo algunos**, que filtrás por etiqueta (por ejemplo, los de una carrera). Acá también está [Solo estudiantes con los pagos al día](#solo-alumnos-al-día). Para asistentes, el filtro es por evento o tipo de entrada: ver [Inscripciones para asistentes](/docs/guides/inscripciones-asistentes). Una inscripción para estudiantes nuevos se saltea este paso.
+  </Step>
+  <Step title="Fechas, si querés">
+    **Abrir en una fecha**: desde ese día el link recibe inscripciones; antes muestra cuándo abre. **Cerrar en una fecha**: al terminar ese día pasa a Finalizada y el link deja de recibir inscripciones. Quienes ya empezaron pueden terminar.
+  </Step>
+  <Step title="Tocá Crear inscripción">
+    Se abre el editor con un recorrido de base según para quién es:
+
+    - **Estudiantes nuevos**: un formulario «Datos del alumno» con nombre, apellido, documento y email, y el final Inscripto.
+    - **Estudiantes existentes**: un formulario «Confirmación» con «¿Confirmás tu vacante?». Quien responde «No, pido la baja» termina en Baja; los demás, en Inscripto.
+    - **Asistentes de un evento**: un formulario «Tu elección» con la pregunta «¿Qué elegís?» en tarjetas, y el final Inscripto.
+  </Step>
+</Steps>
+
+<Frame>
+  <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/delsur-crear-inscripcion-por-pasos.jpg" src="/docs/images/inscripciones/videos/delsur-crear-inscripcion-por-pasos.mp4"></video>
+</Frame>
+
+Después, desde el menú **⋯ → Editar detalles** cambiás el nombre, a qué estudiantes es, la regla de pagos al día y las fechas. Todo eso se aplica al guardar, salvo el nombre, que se aplica cuando publicás.
+
+### Solo alumnos al día
+
+En una inscripción para estudiantes existentes, prendé **Solo estudiantes con los pagos al día** y poné en **Órdenes vencidas que se toleran** cuántas puede deber cada uno. Con 0, quien tenga aunque sea una orden vencida no puede empezar la inscripción hasta pagarla.
+
+<Frame>
+  <img src="/docs/images/inscripciones/crear-paso-2-alumnos-al-dia.png" alt="Nueva inscripción, paso 2 de 3: ¿Para qué estudiantes? con Todos elegido y Solo estudiantes con los pagos al día prendido, con cero órdenes vencidas que se toleran" />
+</Frame>
+
+Se cuentan las órdenes del alumno que vencieron antes de hoy y no están pagadas del todo (las pagadas en parte también cuentan). No cuentan las que vencen hoy, las anuladas ni las entradas de eventos. Quien ya empezó la inscripción la puede terminar aunque después se le venza una orden.
+
+Cuando un alumno con deuda entra con su documento, en vez del formulario ve cuántas órdenes tiene vencidas y el botón **Ir a pagar**, que lo lleva al portal de pagos. Ver [lo que ve la familia](/docs/guides/inscripciones-familias#si-el-alumno-tiene-deuda).
+
+<Tip>
+  Si la inscripción también sirve para avisar la baja («No, pido la baja»), tené en cuenta que quien debe no llega a ese formulario hasta ponerse al día.
+</Tip>
+
+## La portada
+
+El primer bloque del lienzo es **Inicio**. Si le ponés una imagen (tamaño recomendado 1200 × 630) y una descripción, el link abre con esa portada y el botón **Iniciar inscripción**. Sin portada, el link abre directo en las preguntas. La portada se aplica al guardar, sin publicar.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-portada.png" alt="Panel Inicio con la imagen de portada de girasoles y la descripción de la inscripción a las salas de 3, 4 y 5 del ciclo 2027" />
+</Frame>
+
+## El formulario
+
+Tocá el bloque **Formulario** para abrir **Editar formulario**. A la izquierda armás las preguntas; a la derecha, la **Vista previa** muestra el formulario como lo ve la familia, con las condiciones funcionando mientras respondés. Cuando termines, tocá **Listo**.
+
+### Tipos de pregunta
+
+Texto corto, Texto largo, Número, Fecha, Email, Teléfono, Selector, Tarjetas, Casilla y Archivo. Con **Obligatoria** la familia no puede enviar el formulario sin responderla. Con **Agregar nota** sumás una aclaración que se lee debajo de la pregunta, por ejemplo «Sin puntos» debajo del DNI.
+
+Las preguntas de tipo **Archivo** aceptan una imagen o un PDF de hasta 20 MB. Sirven para pedir el DNI, el último boletín o un título.
+
+### Selector y Tarjetas
+
+Las dos sirven para elegir entre opciones que escribís vos. Cambia cómo las ve la familia:
+
+- **Selector**: un desplegable. Va bien con muchas opciones cortas, como el año o la sala.
+- **Tarjetas**: cada opción es una tarjeta grande, con una **Descripción (opcional)** debajo del nombre. Va bien cuando hace falta explicar cada opción: el horario de un turno, el día y el docente de un taller, si tiene un costo adicional.
+
+En las dos, **Permitir elegir varias opciones** deja marcar más de una (por ejemplo, talleres optativos). Sin esa casilla, se elige una sola.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-pregunta-tarjetas-editor.png" alt="Pregunta ¿En qué turno va a ir? de tipo Tarjetas: Mañana, Tarde y Jornada completa, cada una con su descripción y Jornada completa con cupo 4, la casilla Permitir elegir varias opciones sin marcar y la vista previa con las tres tarjetas" />
+</Frame>
+
+### Dónde se guarda cada respuesta
+
+Cada pregunta tiene un selector **Guardar la respuesta en**:
+
+- **Formulario**: la respuesta queda solo en la inscripción. Es lo que usás para preguntas propias, como «¿Algo que debamos saber?».
+- **Campos del alumno**: completa un dato de la ficha del alumno (nombre, apellido, documento, email, teléfono, fecha de nacimiento) o uno de tus [campos personalizados](/docs/guides/configuracion-campos), como «Turno». Desde ahí también podés **Crear campo nuevo**.
+- **Campos del responsable**: completa nombre, apellido, documento, email o teléfono del responsable.
+
+En la tarjeta de cada pregunta ves dónde se guarda, por ejemplo «Alumno · Nombre» o «Responsable · Email».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-formulario-campo-del-alumno.png" alt="Pregunta Turno con el menú Campos del alumno abierto: Email, Teléfono y Turno marcado, y la opción Crear campo nuevo; abajo, Nombre del hermano se muestra si ¿Tiene hermanos en el colegio? está marcada" />
+</Frame>
+
+<Note>
+  El primer formulario tiene que pedir el nombre y el apellido del alumno y un email (del alumno o del responsable), siempre visibles y obligatorios. Los datos del alumno y del responsable se piden en ese primer formulario. Ese email es el que recibe los avisos.
+</Note>
+
+### Secciones
+
+Con **Agregar sección** ponés un título que agrupa las preguntas de abajo, por ejemplo «Alumno», «Responsable» y «Escolaridad». La familia las ve separadas, y una sección entera se puede mostrar u ocultar con una condición.
+
+### Preguntas que aparecen según las respuestas
+
+Con **Mostrar solo si…** una pregunta (o una sección) aparece solo cuando se cumple una regla sobre una pregunta de más arriba. Las reglas dependen del tipo de pregunta:
+
+| Tipo de la pregunta de arriba | Reglas |
+| --- | --- |
+| Selector o Tarjetas, una opción | es, no es, tiene respuesta, está vacía |
+| Selector o Tarjetas, varias opciones | incluye, no incluye, tiene respuesta, está vacía |
+| Casilla | está marcada, no está marcada |
+| Número | es mayor que, es menor que, tiene respuesta, está vacía |
+| Fecha | da una edad menor a, da una edad de al menos, tiene respuesta, está vacía |
+| Las demás | tiene respuesta, está vacía |
+
+Por ejemplo: «Nombre del hermano» solo si «¿Tiene hermanos en el colegio?» está marcada, o la sección «Datos del responsable» solo si la fecha de nacimiento da una edad menor a 18 años. Con el **+** sumás más reglas a la misma condición.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-formulario-pregunta-condicional.png" alt="Pregunta Año con opciones de 1.º a 5.º año que se muestra solo si Nivel es Secundaria; arriba, la otra pregunta Año se muestra si Nivel es Primaria" />
+</Frame>
+
+### Cupo por opción
+
+En un **Selector** o en **Tarjetas** donde se elige una sola opción, la columna **Cupo** pone un límite de lugares a cada opción. Cuando se llena, la familia la ve con «Sin lugares» y no la puede elegir. Las opciones que dicen **Sin límite** no tienen tope. Las solicitudes rechazadas, dadas de baja o vencidas no ocupan lugar. Con **Permitir elegir varias opciones** marcada no hay cupo.
+
+En el detalle de la inscripción, cada pregunta con cupo muestra cuántos lugares se ocuparon de cada opción. Ver [Seguir las solicitudes](/docs/guides/inscripciones-solicitudes).
+
+## Los bloques
+
+Tocá el **+** donde quieras agregar un paso. El panel **Agregar bloque** los agrupa en **Pedir datos**, **Acciones**, **Dividir el camino** y **Terminar**. Los finales solo se pueden elegir al final de un camino.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-externo-agregar-bloque.png" alt="Panel Agregar bloque: en Pedir datos, Formulario y Formulario externo; en Acciones, Cobrar, Asignar ítem, Agregar etiqueta y Enviar email; en Dividir el camino, Condición y Aprobación manual; en Terminar, los tres finales, apagados porque el + está en el medio del camino" />
+</Frame>
+
+| Bloque | Qué hace |
+| --- | --- |
+| Formulario | Le pide más datos. La familia lo completa desde su seguimiento, por ejemplo la documentación. |
+| Formulario externo | Lo completa otra persona desde un link que le pasa quien se inscribe, por ejemplo el colegio anterior. Ver [Formularios externos](/docs/guides/inscripciones-formularios-externos). |
+| Cobrar | Genera el cobro de la inscripción (por ejemplo, la matrícula) y sigue cuando se paga. Si viene después de un formulario, la familia pasa directo a pagar. |
+| Asignar ítem | Le asigna un ítem recurrente, como la cuota mensual. No cobra ahora: entra en las próximas liquidaciones. |
+| Agregar etiqueta | Le agrega una [etiqueta](/docs/guides/configuracion-etiquetas) al alumno, por ejemplo «Ingresantes 2027». |
+| Enviar email | Le manda un email. Si el camino llega a un pago, una aprobación o un final, va dentro de ese aviso. |
+| Condición | Divide el camino según una respuesta del formulario. |
+| Aprobación manual | Alguien del colegio la aprueba o la rechaza, y cada caso sigue su camino. |
+| Finalizar: Inscripto, Rechazado o Baja | Termina el camino con ese estado. Solo va al final de un camino. |
+
+Para borrar un bloque, abrilo y tocá **Eliminar bloque**.
+
+### Cobrar
+
+Elegí el **Ítem a cobrar**: sirven los ítems de pago único o de liquidación sin condición. Usá un ítem que esté vigente durante todo el tiempo que la inscripción recibe solicitudes: un ítem de liquidación está atado al período que tiene configurado, así que para una inscripción que dura varios meses lo más simple es un ítem de pago único. En **Vencimiento** elegís cuándo vence la orden: **Días después de generarse** o una **Fecha fija**. Un cobro que se genera después de esa fecha fija vence a los 7 días.
+
+Cuando la familia eligió una opción con cupo y no paga a tiempo, la solicitud pasa a **Venció el pago**: se anula el cobro, le avisamos por email y su lugar queda libre para otra familia.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-cobro.png" alt="Panel Cobrar con la Matrícula 2027 — Nivel Inicial, vencimiento a 7 días después de generarse, mensaje en pantalla y el email Falta el pago de tu inscripción activado" />
+</Frame>
+
+### Cambiar el ítem o la etiqueta según una respuesta
+
+En **Cobrar**, **Asignar ítem** y **Agregar etiqueta**, el botón **Cambiar según una respuesta** suma casos: «si ¿Tiene hermanos en el colegio? está marcada, cobrá Matrícula 2027 — hermanos». Lo que no entra en ningún caso usa lo que elijas en **En otro caso** (que puede ser **Ningún ítem** o **Ninguna etiqueta**). En el lienzo el bloque se lee «1 caso · si no, Matrícula 2027».
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-cobro-casos.png" alt="Panel Cobrar con un caso: si ¿Tiene hermanos en el colegio? está marcada, Matrícula 2027 — hermanos; en otro caso, Matrícula 2027; vencimiento con fecha fija el 15 de diciembre de 2026" />
+</Frame>
+
+### Condición
+
+Elegí la pregunta en **Según la respuesta a** y sumá una rama por cada respuesta con **Agregar rama**. Las demás respuestas siguen por «En otro caso», que también necesita su final. Si quitás una rama, las respuestas de esa opción pasan a seguir por «En otro caso».
+
+La condición mira una pregunta de **Selector** o **Tarjetas** donde se elige una sola opción. Cada rama lleva el nombre exacto de una opción, así que:
+
+- Si después le cambiás el nombre a una opción, revisá las condiciones y los casos que la usan.
+- No marques **Permitir elegir varias opciones** en una pregunta que usa una condición. Si necesitás varias, decidí el camino con otra pregunta de una sola opción, o usá casos con «incluye» en el cobro, el ítem o la etiqueta.
+- Si la pregunta está en un [formulario externo](/docs/guides/inscripciones-formularios-externos), dejá prendido **La inscripción espera esta respuesta**.
+
+### Aprobación manual
+
+La solicitud se detiene en **Espera aprobación** hasta que alguien del colegio la aprueba o la rechaza desde [las solicitudes](/docs/guides/inscripciones-solicitudes). Debajo se abren dos ramas, **Si se aprueba** y **Si se rechaza**, cada una con sus bloques y su final.
+
+### Hasta dónde se puede dividir
+
+Podés tener hasta tres divisiones (condiciones o aprobaciones) una dentro de otra. En la rama más honda, **Condición** y **Aprobación manual** aparecen apagadas con el aviso «Este camino ya está muy dividido.».
+
+<Frame>
+  <img src="/docs/images/inscripciones/delsur-limite-de-ramas.png" alt="Panel Agregar bloque en una rama honda del Ingreso 2027: Condición y Aprobación manual apagadas con el aviso Este camino ya está muy dividido" />
+</Frame>
+
+## Avisos y mensajes en pantalla
+
+Los bloques **Cobrar**, **Aprobación manual** y los finales tienen dos tarjetas:
+
+- **Mensaje en pantalla**: el título y la descripción que ve la familia en su seguimiento mientras está en esa etapa. Si lo dejás vacío, usa el texto de siempre. **Restablecer** vuelve al original.
+- **Enviar email**: el aviso que le llega cuando entra en esa etapa. Viene prendido con un texto por defecto; con **Editar** cambiás el asunto, el título, el color y el contenido. Siempre lleva el botón a su portal. Si lo apagás, el alumno no se va a enterar de esa etapa por email.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-aviso-final-email.png" alt="Editar email del final Inscripto: para el alumno o su responsable, asunto ¡Bienvenidos al Jardín Los Girasoles!, título ¡Inscripción confirmada!, color, contenido y vista previa con el botón Ir a mi portal" />
+</Frame>
+
+Los asuntos por defecto son:
+
+| Etapa | Asunto |
+| --- | --- |
+| Cobrar | Falta el pago de tu inscripción |
+| Aprobación manual | Recibimos tu inscripción |
+| Finalizar: Inscripto | Tu inscripción está confirmada |
+| Finalizar: Rechazado | Tu inscripción no fue aceptada |
+| Finalizar: Baja | Registramos tu baja |
+| Vencimiento del cobro | Se venció el plazo para pagar tu inscripción |
+
+<Tip>
+  Si el mensaje en pantalla del cobro dice cuántos días hay para pagar («Tenés 7 días para pagarla»), revisalo cuando cambies el vencimiento: el texto no se actualiza solo.
+</Tip>
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Publicar y compartir" icon="share-nodes" href="/docs/guides/inscripciones-publicar">
+    Lo que hace falta para publicar
+  </Card>
+  <Card title="Ejemplos" icon="school" href="/docs/guides/inscripciones-ejemplos">
+    Recorridos completos, bloque por bloque
+  </Card>
+  <Card title="Seguir las solicitudes" icon="list-check" href="/docs/guides/inscripciones-solicitudes">
+    Qué pasa cuando las familias empiezan
+  </Card>
+</CardGroup>
