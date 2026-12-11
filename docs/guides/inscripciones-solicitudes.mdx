@@ -30,7 +30,12 @@ Las solicitudes se agrupan por etapa: **Esperan aprobación**, **Falta el pago**
 Para encontrar a alguien, buscá por nombre o documento. Para filtrar:
 
 - **Etapa**: Todas, En curso o una etapa puntual.
-- Con el **+** sumás más filtros: **Pago** (Pagado, Pendiente o Anulado) y uno por cada pregunta de Selector, Tarjetas o Casilla del recorrido, con sus opciones.
+- Con el **+** sumás más filtros: **Fecha**, **Pago** (Pagado, Pendiente o Anulado) y uno por cada pregunta de Selector, Tarjetas o Casilla del recorrido, con sus opciones.
+- **Fecha** filtra por el día en que empezó cada solicitud: **Últimas 24 horas**, **Últimos 7 días** o **Rango personalizado** con **Desde** y **Hasta**. Sirve para ver quién se anotó esta semana. Las tarjetas de arriba siguen contando todas las solicitudes.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-solicitudes-filtro-fecha.png" alt="Detalle de la Inscripción 2027 — Nivel Inicial con el filtro Fecha abierto: Desde el inicio, Últimas 24 horas, Últimos 7 días y Rango personalizado" />
+</Frame>
 - Los filtros se combinan. **Limpiar filtros** los quita todos.
 
 <Frame>
@@ -41,7 +46,7 @@ Los filtros quedan en la dirección de la página: si la recargás o la compart�
 
 ## Exportar a Excel
 
-Tocá **Exportar**, arriba a la derecha. Se abre **Exportar solicitudes** con los mismos filtros de etapa, pago y respuestas que tiene la tabla, y las columnas que estás viendo ya marcadas. Cambiá lo que quieras: sumá o quitá filtros y marcá las columnas, una por pregunta con el nombre de su formulario al costado. **Marcar todas** las elige todas de una vez.
+Tocá **Exportar**, arriba a la derecha. Se abre **Exportar solicitudes** con los mismos filtros de etapa, fecha, pago y respuestas que tiene la tabla, y las columnas que estás viendo ya marcadas. Cambiá lo que quieras: sumá o quitá filtros y marcá las columnas, una por pregunta con el nombre de su formulario al costado. **Marcar todas** las elige todas de una vez.
 
 <Frame>
   <img src="/docs/images/inscripciones/girasoles-exportar-solicitudes.png" alt="Diálogo Exportar solicitudes con el filtro ¿En qué turno va a ir? Jornada completa y la lista de columnas: Nombre, Apellido, Documento y Email sin marcar y ¿En qué turno va a ir? y Talleres optativos marcadas, con Datos del alumno al costado, Marcar todas y el botón Exportar" />
@@ -53,15 +58,27 @@ Al tocar **Exportar** se descarga un Excel con la hoja «Solicitudes»: una fila
 
 Tocá una fila para abrir la solicitud. Vas a ver:
 
-- **Información**: cuándo empezó, a qué email van los avisos y el cobro.
+- **Información**: cuándo empezó, a qué email van los avisos y el cobro. El cobro es un link a la orden, donde ves cada ítem y descuento.
 - Si espera un [formulario externo](/docs/guides/inscripciones-formularios-externos), el aviso «Falta que otra persona complete…» y el botón **Copiar link**.
 - Las respuestas, agrupadas por formulario. Los archivos se abren desde ahí: un PDF como link y una imagen como miniatura que se amplía al tocarla.
-- **Actividad**: cada paso que dio la solicitud, con los emails que se le mandaron. **Ver email** muestra el aviso tal como le llegó.
-- **Ver ficha del alumno**, para ir a su ficha en Estudiantes.
+- **Actividad**: cada paso que dio la solicitud, con los emails que se le mandaron. **Ver email** muestra el aviso tal como le llegó. También aparecen los emails a administradores y las respuestas que corrigió la familia, con lo que decía antes: «Corrigió «¿Tiene hermanos en el jardín?». Antes: No».
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-solicitud-actividad-correccion.png" alt="Solicitud de Olivia Paz en Falta el pago, con sus respuestas y la actividad: Corrigió ¿Tiene hermanos en el jardín? Antes: No, el email Falta el pago de tu inscripción, Se generó el cobro de 162.000 pesos por Matrícula 2027 y Bonificación inscripción anticipada, y los botones Eliminar solicitud y Ver en Clientes" />
+</Frame>
+- **Ver en Estudiantes** (o **Ver en Clientes**), para ir a su ficha.
+
+La solicitud abierta queda en la dirección de la página: copiala para pasarle esa solicitud a alguien del equipo.
 
 <Frame>
   <img src="/docs/images/inscripciones/sanmartin-solicitud-archivos.png" alt="Solicitud de Valentina Acosta, inscripta, con los datos del responsable, Nivel Secundaria, 1.º año, turno Mañana, y la sección Documentación con el boletín en PDF y la foto del DNI; abajo, la actividad con el email de confirmación" />
 </Frame>
+
+### Lo que la familia puede corregir
+
+En una inscripción para estudiantes nuevos, la familia puede volver a entrar a su inscripción y corregir algunas respuestas, o subir un archivo opcional que le faltaba. Cada cambio queda en la actividad. Corregir no hace que la solicitud vuelva a pasar por el recorrido.
+
+No puede cambiar las respuestas que se guardan en la ficha (como el nombre o el documento), las que usan una condición o un caso, las que tienen cupo, las casillas ni los archivos obligatorios. Para eso tiene que escribirte. Tampoco puede corregir nada si la solicitud fue rechazada, venció o se dio de baja.
 
 ## Aprobar o rechazar
 
@@ -84,9 +101,21 @@ Cuando el cobro tiene vencimiento y la familia eligió una opción con cupo, si 
   <img src="/docs/images/inscripciones/delsur-solicitud-vencida.png" alt="Solicitud de Camila Ruiz en Venció el pago, con la actividad No pagó a tiempo: se anuló el cobro y se liberó su lugar, el email de falta de pago, el cobro de 85.000 pesos y la aprobación" />
 </Frame>
 
+## Eliminar una solicitud
+
+Si una solicitud es de prueba o está repetida, abrila y tocá **Eliminar solicitud**, al pie. Se anulan las órdenes sin pagar que generó esa solicitud y no se le manda ningún aviso. Las órdenes que el alumno ya tenía antes no se tocan.
+
+Con **Eliminar también a … de Estudiantes** (o de Clientes) también borrás al alumno, con sus otras solicitudes y todas sus órdenes sin pagar. Sin esa opción, el alumno sigue en Estudiantes.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-eliminar-solicitud.png" style={{ maxWidth: '520px', margin: '0 auto' }} alt="Diálogo ¿Eliminar la solicitud de Bruno Castro?: Se anularán las órdenes sin pagar de esta solicitud. No se enviarán avisos. Esta acción no se puede deshacer. Interruptor apagado Eliminar también a Bruno Castro de Clientes, Seguirá en Clientes, y los botones Cancelar y Eliminar solicitud" />
+</Frame>
+
+No se puede eliminar una solicitud con pagos registrados, ni con una transferencia informada en una orden pendiente. Si el pago fue un error, reembolsalo desde [Pagos](/docs/guides/pagos) y volvé a intentar. Esto no se puede deshacer. La persona puede volver a anotarse desde el link.
+
 ## Qué queda en la ficha del alumno
 
-En una inscripción para alumnos nuevos, el alumno aparece en Estudiantes con su responsable cuando la familia envía el primer formulario.
+En una inscripción para alumnos nuevos, el alumno aparece en Estudiantes con su responsable cuando la familia envía el primer formulario. Si el documento ya es de un alumno tuyo, Fint usa esa ficha en vez de crear otra. Si esa ficha estaba inactiva, pasa a Activo, así entra en las liquidaciones.
 
 A medida que la solicitud pasa por los bloques, la ficha suma:
 

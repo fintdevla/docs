@@ -17,8 +17,10 @@ Tocá **Crear inscripción**, arriba a la derecha en **Inscripciones**. Se abre 
       <img src="/docs/images/inscripciones/crear-paso-1-para-quien.png" alt="Nueva inscripción, paso 1 de 3: el nombre Reinscripción 2027 · Segundo año y ¿Para quién es? con Estudiantes existentes elegido" />
     </Frame>
   </Step>
-  <Step title="A quiénes, si son existentes o asistentes">
-    En **¿Para qué estudiantes?** elegí **Todos** o **Solo algunos**, que filtrás por etiqueta (por ejemplo, los de una carrera). Acá también está [Solo estudiantes con los pagos al día](#solo-alumnos-al-día). Para asistentes, el filtro es por evento o tipo de entrada: ver [Inscripciones para asistentes](/docs/guides/inscripciones-asistentes). Una inscripción para estudiantes nuevos se saltea este paso.
+  <Step title="A quiénes y si tienen que estar al día">
+    Para estudiantes existentes, en **¿Para qué estudiantes?** elegí **Todos** o **Solo algunos**, que filtrás por etiqueta (por ejemplo, los de una carrera). Para asistentes, el filtro es por evento o tipo de entrada: ver [Inscripciones para asistentes](/docs/guides/inscripciones-asistentes).
+
+    Para estudiantes nuevos y existentes, acá también está [Solo estudiantes con los pagos al día](#solo-alumnos-al-día).
   </Step>
   <Step title="Fechas, si querés">
     **Abrir en una fecha**: desde ese día el link recibe inscripciones; antes muestra cuándo abre. **Cerrar en una fecha**: al terminar ese día pasa a Finalizada y el link deja de recibir inscripciones. Quienes ya empezaron pueden terminar.
@@ -40,7 +42,14 @@ Después, desde el menú **⋯ → Editar detalles** cambiás el nombre, a qué 
 
 ### Solo alumnos al día
 
-En una inscripción para estudiantes existentes, prendé **Solo estudiantes con los pagos al día** y poné en **Órdenes vencidas que se toleran** cuántas puede deber cada uno. Con 0, quien tenga aunque sea una orden vencida no puede empezar la inscripción hasta pagarla.
+Prendé **Solo estudiantes con los pagos al día** y poné en **Órdenes vencidas que se toleran** cuántas puede deber cada uno. Con 0, quien tenga aunque sea una orden vencida no puede inscribirse hasta pagarla.
+
+- **Estudiantes existentes**: el control se hace cuando el alumno escribe su documento, antes de ver el formulario.
+- **Estudiantes nuevos**: el control se hace al enviar el primer formulario. Fint busca el documento: si ya es de un alumno tuyo con deuda, no puede seguir. Si no lo encuentra, la inscripción sigue normal. Para esto el primer formulario tiene que pedir **Estudiante · Documento**, obligatorio y siempre visible.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-crear-paso-2-nuevos-pagos-al-dia.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Nueva inscripción para estudiantes nuevos, paso 2 de 3: Solo estudiantes con los pagos al día prendido, con la explicación Al enviar el primer formulario, se busca el documento del estudiante, y cero órdenes vencidas que se toleran" />
+</Frame>
 
 <Frame>
   <img src="/docs/images/inscripciones/crear-paso-2-alumnos-al-dia.png" alt="Nueva inscripción, paso 2 de 3: ¿Para qué estudiantes? con Todos elegido y Solo estudiantes con los pagos al día prendido, con cero órdenes vencidas que se toleran" />
@@ -48,7 +57,7 @@ En una inscripción para estudiantes existentes, prendé **Solo estudiantes con 
 
 Se cuentan las órdenes del alumno que vencieron antes de hoy y no están pagadas del todo (las pagadas en parte también cuentan). No cuentan las que vencen hoy, las anuladas ni las entradas de eventos. Quien ya empezó la inscripción la puede terminar aunque después se le venza una orden.
 
-Cuando un alumno con deuda entra con su documento, en vez del formulario ve cuántas órdenes tiene vencidas y el botón **Ir a pagar**, que lo lleva al portal de pagos. Ver [lo que ve la familia](/docs/guides/inscripciones-familias#si-el-alumno-tiene-deuda).
+Quien tiene deuda ve cuántas órdenes tiene vencidas, el botón **Ir a pagar** (abre el portal de pagos en otra pestaña) y cómo escribirle a la administración. Ver [lo que ve la familia](/docs/guides/inscripciones-familias#si-el-alumno-tiene-deuda).
 
 <Tip>
   Si la inscripción también sirve para avisar la baja («No, pido la baja»), tené en cuenta que quien debe no llega a ese formulario hasta ponerse al día.
@@ -68,9 +77,24 @@ Tocá el bloque **Formulario** para abrir **Editar formulario**. A la izquierda 
 
 ### Tipos de pregunta
 
-Texto corto, Texto largo, Número, Fecha, Email, Teléfono, Selector, Tarjetas, Casilla y Archivo. Con **Obligatoria** la familia no puede enviar el formulario sin responderla. Con **Agregar nota** sumás una aclaración que se lee debajo de la pregunta, por ejemplo «Sin puntos» debajo del DNI.
+Texto corto, Texto largo, Número, Fecha, Email, Teléfono, Selector, Tarjetas, Casilla, Archivo, País y Documento. Con **Obligatoria** la familia no puede enviar el formulario sin responderla. Con **Agregar nota** sumás una aclaración que se lee debajo de la pregunta, por ejemplo «Sin puntos» debajo del DNI.
 
 Las preguntas de tipo **Archivo** aceptan una imagen o un PDF de hasta 20 MB. Sirven para pedir el DNI, el último boletín o un título.
+
+- **País**: una lista con buscador, con Argentina primero.
+- **Documento**: la familia elige el tipo (DNI, CUIL, CUIT, Pasaporte, RUT, CI Extranjera u Otro) y escribe el número. Fint revisa que el DNI tenga 7 u 8 números y el CUIL o CUIT, 11.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-formulario-documento-y-pais.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Preguntas del formulario: Documento guardado en Estudiante · Documento con la nota Sin puntos, Fecha de nacimiento y Nacionalidad de tipo País guardada en el formulario" />
+</Frame>
+
+<Tip>
+  Para el documento del alumno, guardá la respuesta en **Estudiante · Documento** y no en una pregunta suelta. Con ese dato Fint reconoce a quien ya es alumno, evita fichas duplicadas y no deja que alguien empiece dos veces la misma inscripción. Si el primer formulario no lo pide, el editor te avisa arriba del lienzo con el botón **Ir al formulario**.
+</Tip>
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-aviso-falta-documento.png" alt="Aviso amarillo arriba del lienzo: El primer formulario no pide Estudiante · Documento: quien ya es estudiante puede no ver el botón Pagar o quedar con una ficha duplicada, con el botón Ir al formulario" />
+</Frame>
 
 ### Selector y Tarjetas
 
@@ -81,6 +105,8 @@ Las dos sirven para elegir entre opciones que escribís vos. Cambia cómo las ve
 
 En las dos, **Permitir elegir varias opciones** deja marcar más de una (por ejemplo, talleres optativos). Sin esa casilla, se elige una sola.
 
+Si la respuesta se guarda en un campo personalizado de opciones (por ejemplo «Carrera»), las opciones salen de ese campo y sus nombres no se editan acá: tocá **Editar** junto a **Opciones** para cambiarlas en [Campos personalizados](/docs/guides/configuracion-campos). El cupo y la descripción de cada opción sí se cargan en la pregunta.
+
 <Frame>
   <img src="/docs/images/inscripciones/girasoles-pregunta-tarjetas-editor.png" alt="Pregunta ¿En qué turno va a ir? de tipo Tarjetas: Mañana, Tarde y Jornada completa, cada una con su descripción y Jornada completa con cupo 4, la casilla Permitir elegir varias opciones sin marcar y la vista previa con las tres tarjetas" />
 </Frame>
@@ -90,10 +116,12 @@ En las dos, **Permitir elegir varias opciones** deja marcar más de una (por eje
 Cada pregunta tiene un selector **Guardar la respuesta en**:
 
 - **Formulario**: la respuesta queda solo en la inscripción. Es lo que usás para preguntas propias, como «¿Algo que debamos saber?».
-- **Campos del alumno**: completa un dato de la ficha del alumno (nombre, apellido, documento, email, teléfono, fecha de nacimiento) o uno de tus [campos personalizados](/docs/guides/configuracion-campos), como «Turno». Desde ahí también podés **Crear campo nuevo**.
+- **Campos del estudiante**: completa un dato de la ficha del alumno (nombre, apellido, documento, email, teléfono, fecha de nacimiento) o uno de tus [campos personalizados](/docs/guides/configuracion-campos), como «Turno». Desde ahí también podés **Crear campo nuevo**.
 - **Campos del responsable**: completa nombre, apellido, documento, email o teléfono del responsable.
 
-En la tarjeta de cada pregunta ves dónde se guarda, por ejemplo «Alumno · Nombre» o «Responsable · Email».
+En la tarjeta de cada pregunta ves dónde se guarda, por ejemplo «Estudiante · Nombre» o «Responsable · Email». Si tu institución nombra a las personas como clientes, dice **Campos del cliente** y «Cliente · Nombre».
+
+El documento del alumno y el del responsable se piden con su tipo y se guardan así en la ficha.
 
 <Frame>
   <img src="/docs/images/inscripciones/sanmartin-formulario-campo-del-alumno.png" alt="Pregunta Turno con el menú Campos del alumno abierto: Email, Teléfono y Turno marcado, y la opción Crear campo nuevo; abajo, Nombre del hermano se muestra si ¿Tiene hermanos en el colegio? está marcada" />
@@ -106,6 +134,12 @@ En la tarjeta de cada pregunta ves dónde se guarda, por ejemplo «Alumno · Nom
 ### Secciones
 
 Con **Agregar sección** ponés un título que agrupa las preguntas de abajo, por ejemplo «Alumno», «Responsable» y «Escolaridad». La familia las ve separadas, y una sección entera se puede mostrar u ocultar con una condición.
+
+Con **Agregar descripción** sumás un texto debajo del título, con negrita, listas y links. Sirve para explicar qué documentación hace falta o enlazar el reglamento. Los links se abren en otra pestaña.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-seccion-descripcion-vista-previa.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Sección Escolaridad en la vista previa con su descripción: Las vacantes se asignan por orden de inscripción, Tienen prioridad en negrita, una lista con hermanos de alumnos e hijos del personal docente y un link al reglamento de admisión" />
+</Frame>
 
 ### Preguntas que aparecen según las respuestas
 
@@ -145,9 +179,9 @@ Tocá el **+** donde quieras agregar un paso. El panel **Agregar bloque** los ag
 | Formulario | Le pide más datos. La familia lo completa desde su seguimiento, por ejemplo la documentación. |
 | Formulario externo | Lo completa otra persona desde un link que le pasa quien se inscribe, por ejemplo el colegio anterior. Ver [Formularios externos](/docs/guides/inscripciones-formularios-externos). |
 | Cobrar | Genera el cobro de la inscripción (por ejemplo, la matrícula) y sigue cuando se paga. Si viene después de un formulario, la familia pasa directo a pagar. |
-| Asignar ítem | Le asigna un ítem recurrente, como la cuota mensual. No cobra ahora: entra en las próximas liquidaciones. |
-| Agregar etiqueta | Le agrega una [etiqueta](/docs/guides/configuracion-etiquetas) al alumno, por ejemplo «Ingresantes 2027». |
-| Enviar email | Le manda un email. Si el camino llega a un pago, una aprobación o un final, va dentro de ese aviso. |
+| Asignar ítem | Le asigna uno o varios ítems, como la cuota mensual. No cobra ahora: entran en las próximas liquidaciones. |
+| Agregar etiqueta | Le agrega una o más [etiquetas](/docs/guides/configuracion-etiquetas) al alumno, por ejemplo «Ingresantes 2027». |
+| Enviar email | Le manda un email al alumno, o a los administradores que elijas. Ver [Enviar email](#enviar-email). |
 | Condición | Divide el camino según una respuesta del formulario. |
 | Aprobación manual | Alguien del colegio la aprueba o la rechaza, y cada caso sigue su camino. |
 | Finalizar: Inscripto, Rechazado o Baja | Termina el camino con ese estado. Solo va al final de un camino. |
@@ -156,20 +190,75 @@ Para borrar un bloque, abrilo y tocá **Eliminar bloque**.
 
 ### Cobrar
 
-Elegí el **Ítem a cobrar**: sirven los ítems de pago único o de liquidación sin condición. Usá un ítem que esté vigente durante todo el tiempo que la inscripción recibe solicitudes: un ítem de liquidación está atado al período que tiene configurado, así que para una inscripción que dura varios meses lo más simple es un ítem de pago único. En **Vencimiento** elegís cuándo vence la orden: **Días después de generarse** o una **Fecha fija**. Un cobro que se genera después de esa fecha fija vence a los 7 días.
+Cobrar genera **una sola orden** con los ítems que le tocan al alumno. Sirven los ítems de **venta online de pago único**: cargos, como la matrícula, y descuentos, que restan. La orden sale en la moneda de tu institución.
+
+Los ítems se arman en dos partes:
+
+- **Siempre**: lo que paga todo el que pasa por el bloque, por ejemplo «Matrícula 2027».
+- **Además, según lo que contestó**: con **Agregar caso** sumás ítems que dependen de una respuesta. Por ejemplo: si «¿Tiene hermanos en el colegio?» está marcada, sumá «Descuento hermanos».
+
+Cada ítem se ve como una tarjeta con su monto; los descuentos van en verde, restando. Con **Agregar ítem** buscás en tu catálogo, separado en **Cargos** y **Descuentos**. Para crear la matrícula o un descuento, ver [Venta online y stock](/docs/guides/items-venta-online-stock).
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-cobrar-varios-items.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Panel Cobrar: en Siempre, Matrícula Secundaria 2027, pago único, 250.000 pesos; en Además, según lo que contestó, el caso Si ¿Tiene hermanos en el colegio? está marcada con el Descuento hermanos 2027 en verde, menos 10 %, y los botones Agregar ítem y Agregar caso" />
+</Frame>
+
+Cómo se calcula:
+
+- Los descuentos en porcentaje se calculan sobre el precio de los cargos. El total nunca baja de $0.
+- Si el total queda en $0, la solicitud sigue sin esperar un pago.
+- Si al alumno no le toca ningún cargo, no se genera orden y la solicitud sigue.
+
+En **Vencimiento** elegís cuándo vence la orden: **Días después de generarse** o una **Fecha fija**. Un cobro que se genera después de esa fecha fija vence a los 7 días.
 
 Cuando la familia eligió una opción con cupo y no paga a tiempo, la solicitud pasa a **Venció el pago**: se anula el cobro, le avisamos por email y su lugar queda libre para otra familia.
 
+<Note>
+  Los ítems de liquidación (como la cuota mensual) no se cobran acá: se asignan con **Asignar ítem** y entran en las liquidaciones.
+</Note>
+
+### Asignar ítem
+
+Funciona igual que Cobrar, con **Siempre** y casos, pero no cobra: le asigna los ítems al alumno (por ejemplo, la cuota del año y el comedor) y entran en las próximas [liquidaciones](/docs/guides/liquidaciones-crear-revisar). Acá sirven todos los ítems de tu catálogo.
+
 <Frame>
-  <img src="/docs/images/inscripciones/girasoles-cobro.png" alt="Panel Cobrar con la Matrícula 2027 — Nivel Inicial, vencimiento a 7 días después de generarse, mensaje en pantalla y el email Falta el pago de tu inscripción activado" />
+  <img src="/docs/images/inscripciones/sanmartin-asignar-dos-items.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Panel Asignar ítem con dos ítems en Siempre: Cuota Secundaria 2027, mensual, 120.000 pesos, y Comedor Secundaria 2027, mensual, 68.000 pesos" />
 </Frame>
 
-### Cambiar el ítem o la etiqueta según una respuesta
+Si sumás un descuento de monto fijo, el editor te avisa: si supera lo que el alumno paga en una liquidación, su orden queda negativa y esa liquidación no se puede enviar.
 
-En **Cobrar**, **Asignar ítem** y **Agregar etiqueta**, el botón **Cambiar según una respuesta** suma casos: «si ¿Tiene hermanos en el colegio? está marcada, cobrá Matrícula 2027 — hermanos». Lo que no entra en ningún caso usa lo que elijas en **En otro caso** (que puede ser **Ningún ítem** o **Ninguna etiqueta**). En el lienzo el bloque se lee «1 caso · si no, Matrícula 2027».
+<Info>
+  Los bloques que armaste antes de este cambio se ven en un recuadro **Según respuestas**, con el editor de antes: un caso por respuesta y un ítem para cuando no se cumple ninguno. Siguen funcionando igual.
+</Info>
+
+### Agregar etiqueta
+
+Elegí la etiqueta. Con **Cambiar según una respuesta** sumás casos, cada uno con su etiqueta: «si Nivel es Primaria, agregá Primaria 2027». Con dos o más casos, en **Aplicar** elegís:
+
+- **Cada caso que coincida**: agrega las etiquetas de todos los casos que se cumplen. Es lo que viene elegido.
+- **Solo el primer caso que coincida**: agrega solo la primera.
+
+La etiqueta de **Si no se cumple ninguno** se agrega cuando ningún caso aplica (puede ser **Ninguna etiqueta**).
 
 <Frame>
-  <img src="/docs/images/inscripciones/sanmartin-cobro-casos.png" alt="Panel Cobrar con un caso: si ¿Tiene hermanos en el colegio? está marcada, Matrícula 2027 — hermanos; en otro caso, Matrícula 2027; vencimiento con fecha fija el 15 de diciembre de 2026" />
+  <img src="/docs/images/inscripciones/sanmartin-etiqueta-cada-caso.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Panel Agregar etiqueta con Aplicar en Cada caso que coincida: si ¿Tiene hermanos en el colegio? está marcada, Hermanos; si Turno es Tarde, Turno tarde; y Si no se cumple ninguno, Ninguna etiqueta" />
+</Frame>
+
+### Enviar email
+
+En **Enviar a** elegís quién lo recibe:
+
+- **Alumno**: el aviso le llega dentro del email de la etapa siguiente (un pago, una aprobación o un final), así no recibe dos.
+- **Todos los administradores** o **Elegir administradores…**: sale en el momento en que la solicitud pasa por el bloque, con el nombre del inscripto, la inscripción y el botón **Ver solicitud**. Sirve para avisarle a secretaría que llegó una inscripción nueva, o a quien revisa la documentación.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-email-administradores-editar.png" alt="Editar email para 2 administradores, con el asunto Nueva solicitud de Secundaria para revisar y el texto; a la derecha, la vista previa con el nombre del inscripto, la inscripción y el botón Ver solicitud" />
+</Frame>
+
+Con **Cambiar según una respuesta**, cada caso tiene su propio email: por ejemplo, uno para el turno mañana y otro para el turno tarde. En **Si no se cumple ninguno** elegís **Enviar el correo de abajo** o **No enviar email**.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-email-con-casos.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Panel Enviar email al Alumno con Aplicar en Solo el primer caso que coincida: si Turno es Mañana, Entrevista de admisión: turno mañana; o si Turno es Tarde, Entrevista de admisión: turno tarde; y Si no se cumple ninguno, Enviar el correo de abajo con el asunto Coordinemos la entrevista" />
 </Frame>
 
 ### Condición
@@ -181,6 +270,12 @@ La condición mira una pregunta de **Selector** o **Tarjetas** donde se elige un
 - Si después le cambiás el nombre a una opción, revisá las condiciones y los casos que la usan.
 - No marques **Permitir elegir varias opciones** en una pregunta que usa una condición. Si necesitás varias, decidí el camino con otra pregunta de una sola opción, o usá casos con «incluye» en el cobro, el ítem o la etiqueta.
 - Si la pregunta está en un [formulario externo](/docs/guides/inscripciones-formularios-externos), dejá prendido **La inscripción espera esta respuesta**.
+
+Si la pregunta toma sus opciones de un campo personalizado (por ejemplo «Carrera»), podés prender **Ofrecer solo opciones con una rama propia publicada**. Así la familia solo ve las carreras que ya tienen su camino armado: una carrera nueva en el campo no aparece en el formulario hasta que le armes su rama y publiques. La condición necesita una rama «En otro caso». Si al publicar ves «Para limitar las opciones, elegí una pregunta vinculada anterior que siempre llegue a esta condición.», sacá la condición de adentro de otra rama.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-condicion-opciones-con-rama.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Panel Condición según Turno con el interruptor Ofrecer solo opciones con una rama propia publicada prendido, las ramas Si es Mañana y Si es Tarde, y la ayuda El alumno podrá elegir las opciones del campo que tengan una rama en su versión publicada" />
+</Frame>
 
 ### Aprobación manual
 
@@ -198,7 +293,11 @@ Podés tener hasta tres divisiones (condiciones o aprobaciones) una dentro de ot
 
 Los bloques **Cobrar**, **Aprobación manual** y los finales tienen dos tarjetas:
 
-- **Mensaje en pantalla**: el título y la descripción que ve la familia en su seguimiento mientras está en esa etapa. Si lo dejás vacío, usa el texto de siempre. **Restablecer** vuelve al original.
+- **Mensaje en pantalla**: el título y la descripción que ve la familia en su seguimiento mientras está en esa etapa. Si lo dejás vacío, usa el texto de siempre. **Restablecer** vuelve al original. En Cobrar, la descripción admite negrita, listas y links (por ejemplo, a los medios de pago o al reglamento), y debajo la familia ve el detalle del cobro y el botón para pagar.
+
+<Frame>
+  <img src="/docs/images/inscripciones/sanmartin-cobrar-descripcion-formato.png" style={{ maxWidth: '560px', margin: '0 auto' }} alt="Mensaje en pantalla de Cobrar con el título ¡Vacante confirmada! Falta la matrícula y una descripción con negrita, dos viñetas y un link a la política de reintegros" />
+</Frame>
 - **Enviar email**: el aviso que le llega cuando entra en esa etapa. Viene prendido con un texto por defecto; con **Editar** cambiás el asunto, el título, el color y el contenido. Siempre lleva el botón a su portal. Si lo apagás, el alumno no se va a enterar de esa etapa por email.
 
 <Frame>
