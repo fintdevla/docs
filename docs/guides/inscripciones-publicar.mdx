@@ -31,12 +31,25 @@ Estos son los mensajes y qué hacer con cada uno:
 | Una condición mira una pregunta que no se hizo antes. | Lo mismo, en una Condición. |
 | Un email no tiene asunto o contenido. | Completá el bloque Enviar email. |
 | Un aviso al alumno no tiene asunto o contenido. | Completá el email de un cobro, una aprobación o un final, o apagalo. |
+| Elegí al menos un administrador para el email. | Un Enviar email para administradores sin nadie elegido. |
+| Un caso de email no tiene asunto o contenido. | Escribí el email de ese caso. |
+| Para controlar la deuda, el primer formulario tiene que pedir el documento del alumno, obligatorio y siempre visible. | Agregá una pregunta guardada en **Estudiante · Documento** en el primer formulario, o apagá [Solo estudiantes con los pagos al día](/docs/guides/inscripciones-armar#solo-alumnos-al-día). |
 
 Las inscripciones para alumnos existentes no necesitan pedir nombre, apellido ni email: esos datos ya están en la ficha.
 
+Algunos problemas se avisan recién al tocar **Publicar**, en un mensaje abajo de la pantalla. Por ejemplo, «Un cobro solo puede tener ítems de venta online de pago único.» o «Un cobro necesita al menos un ítem que cobre: con solo descuentos no hay nada que cobrar.».
+
 ## Compartir el link
 
-Copiá el link con **Copiar link**, desde la tarjeta de la inscripción en el listado o desde su detalle. Mientras la inscripción está publicada y abierta, cualquiera con el link puede empezar una solicitud.
+Copiá el link con **Copiar link**, desde la tarjeta de la inscripción en el listado o desde su detalle. Mientras la inscripción está publicada y abierta, cualquiera con el link puede empezar una solicitud. Para ver cómo lo ve la familia, tocá el ícono de enlace (**Ver formulario**) arriba en el editor: abre la versión publicada en otra pestaña.
+
+Cuando pegás el link en WhatsApp, un email o redes, se ve con la portada de la inscripción. Si no tiene portada, Fint arma una tarjeta con el logo y el nombre de tu institución y el nombre de la inscripción.
+
+<Frame>
+  <img src="/docs/images/inscripciones/girasoles-tarjeta-compartir.png" style={{ maxWidth: '480px', margin: '0 auto' }} alt="Tarjeta que se ve al compartir el link de una inscripción sin portada: Jardín Los Girasoles arriba, el título Inscripción 2027 — Sala de 3 en grande, una línea verde y la marca Fint abajo" />
+</Frame>
+
+El mismo link sirve para retomar: quien ya empezó toca **Continuar mi inscripción** y entra con el DNI del alumno o pide un link por email. No hace falta mandarle otro link. Ver [Cómo inscribirte](/docs/guides/inscripciones-como-inscribirte#retomar-tu-inscripción).
 
 Si pusiste **Abrir en una fecha**, antes de ese día el link muestra «Las inscripciones abren el …». Después del cierre, o si la archivás, muestra «Las inscripciones cerraron.». En los dos casos, quienes ya empezaron pueden terminar.
 
@@ -86,6 +99,33 @@ Restaurar trae el recorrido y el nombre. Las fechas, para quién es, la regla de
 <Frame>
   <video controls muted playsInline className="w-full aspect-video" poster="/docs/images/inscripciones/videos/girasoles-restaurar-version.jpg" src="/docs/images/inscripciones/videos/girasoles-restaurar-version.mp4"></video>
 </Frame>
+
+## Cobrar en dos monedas
+
+Si tenés dos organizaciones en Fint que cobran en monedas distintas (por ejemplo, una en pesos y otra en dólares), podés conectar sus inscripciones. Con cualquiera de los dos links, la persona elige al empezar:
+
+- Si una cobra en pesos, la pregunta es «¿Dónde residís?»: **Argentina** o **Resto del mundo**.
+- Si no, «¿En qué moneda querés pagar?».
+
+Según lo que elige, sigue con el formulario de esa organización y paga en su moneda.
+
+<Steps>
+  <Step title="Armá una inscripción en cada organización">
+    Las dos para estudiantes nuevos. Cada una tiene su recorrido, sus fechas y sus cobros.
+  </Step>
+  <Step title="Conectalas">
+    En el editor de una de las dos, abrí **⋯ → Cobrar en dos monedas**, elegí la otra en **¿Con cuál la conectás?** y, si tienen portadas distintas, cuál usar en **¿Qué portada usar?**. Tocá **Conectar**.
+  </Step>
+  <Step title="Publicá las dos">
+    El diálogo muestra los dos links con **Copiar link**. Compartí cualquiera. Para volver a verlo, tocá **Conectada** arriba en el editor.
+
+    <Frame>
+      <img src="/docs/images/inscripciones/losandes-cobrar-en-dos-monedas.png" style={{ maxWidth: '520px', margin: '0 auto' }} alt="Diálogo Cobrar en dos monedas: la inscripción del Colegio Los Andes conectada con la de Colegio Los Andes · Internacional, con un link en pesos argentinos y otro en dólares estadounidenses, cada uno con su botón para copiar, y los botones Desconectar y Cerrar" />
+    </Frame>
+  </Step>
+</Steps>
+
+Para conectarlas tenés que administrar las dos organizaciones. Las dos comparten el nombre y la portada: lo que cambies en una cambia en la otra (el editor lo avisa con **Editando también otra inscripción**). El recorrido no se comparte. Cada organización ve solo sus solicitudes, y si alguien busca su inscripción con **Continuar mi inscripción**, Fint la encuentra en cualquiera de las dos. Con **Desconectar**, cada link vuelve a mostrar solo su inscripción.
 
 ## Duplicar, archivar y eliminar
 
