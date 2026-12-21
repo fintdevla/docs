@@ -136,10 +136,63 @@ interface InvoiceDetail {
 Al suscribirte a `contact.status`, recibís una notificación por **cada cambio de estado**.
 
 </Accordion>
-</AccordionGroup>
 
-<br />
-<Info>Más eventos próximamente.</Info>
+<Accordion title="Inscripciones: enrollment.application.*">
+
+### `enrollment.application.created`, `enrollment.application.status` y `enrollment.application.finished`
+
+Avisan lo que pasa con las solicitudes de las [inscripciones](/developers/inscripciones/sincronizar):
+
+- **`enrollment.application.created`**: alguien empezó una solicitud (envió el primer formulario o, si es alumno actual, la abrió desde su portal).
+- **`enrollment.application.status`**: la solicitud cambió de estado, por ejemplo de `awaiting_payment` a `enrolled` cuando se acredita el pago.
+- **`enrollment.application.finished`**: la solicitud terminó: quedó `enrolled`, `rejected`, `withdrawn` o `expired`. Llega junto con el `status` que la cerró.
+
+Traen solo el id. Para el detalle (alumno, respuestas, adjuntos, cobro) pedí la solicitud por la API con [Ver una solicitud](/api-reference/inscripciones/ver-una-solicitud).
+
+**Ejemplo de payload:**
+
+```json
+{
+  "id": "webhook_production_4f1c2b7e9a3d4e8f8a0b6c5d4e3f2a1b",
+  "event": "enrollment.application.status",
+  "attempt": 1,
+  "timestamp": 1766336400123,
+  "externalReference": null,
+  "data": {
+    "id": 4821,
+    "enrollmentId": 11,
+    "status": "enrolled",
+    "previousStatus": "awaiting_payment"
+  }
+}
+```
+
+**Estructura de `data`:**
+
+```typescript
+type ApplicationStatus =
+  | 'in_progress'        // completando
+  | 'awaiting_payment'   // falta el pago
+  | 'awaiting_approval'  // espera aprobación
+  | 'enrolled'           // inscripto
+  | 'rejected'           // rechazado
+  | 'withdrawn'          // baja
+  | 'expired';           // venció el pago
+
+interface ApplicationEventData {
+  id: number;                              // la solicitud
+  enrollmentId: number;                    // la inscripción
+  status: ApplicationStatus;               // el estado en que quedó
+  previousStatus: ApplicationStatus | null; // null en created
+}
+```
+
+<Warning>
+  Cada aviso sale por separado, así que pueden llegar en otro orden (por ejemplo, `finished` antes que su `status`). Tomá el `status` de la solicitud que devuelve la API como la verdad, no el orden de llegada.
+</Warning>
+
+</Accordion>
+</AccordionGroup>
 
 ## Ejemplo de implementación
 
@@ -153,6 +206,12 @@ function handleWebhook<T>(webhookBody: WebhookBody<T>) {
     case "contact.status":
       const contactStatusData = webhookBody.data as ContactStatusData;
       // Manejar el evento de cambio de estado
+      break;
+    case "enrollment.application.created":
+    case "enrollment.application.status":
+    case "enrollment.application.finished":
+      const { id } = webhookBody.data as ApplicationEventData;
+      // Pedir GET /enrollment/applications/{id} y actualizar al alumno
       break;
     default:
       console.error("Evento desconocido:", webhookBody.event);
