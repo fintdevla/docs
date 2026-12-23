@@ -1,0 +1,129 @@
+---
+title: 'Sincronizar inscripciones'
+description: 'Traé las solicitudes de inscripción y los alumnos a tu plataforma académica'
+---
+
+Si tu institución inscribe con Fint, tu plataforma académica puede leer cada solicitud: quién es el alumno, qué respondió en cada formulario, los archivos que subió, en qué estado está y si pagó. Sirve tanto para las inscripciones de alumnos nuevos como para las de alumnos actuales (confirmación de vacante, reinscripción).
+
+Todo se autentica con tu [API key](/developers/introduction) en el header `x-api-key`. Cada API key ve solo las inscripciones de su cuenta: si tu institución tiene dos cuentas en Fint, cada una lleva su propia key.
+
+## Cómo conviene sincronizar
+
+<Steps>
+  <Step title="Registrá un webhook">
+    Suscribite a `enrollment.application.created`, `enrollment.application.status` y `enrollment.application.finished` desde el panel o con [Crear un nuevo webhook](/api-reference/webhook/crear-un-nuevo-webhook). Verificá cada aviso con la [firma](/developers/webhooks/5_security).
+  </Step>
+  <Step title="Al recibir un aviso, pedí la solicitud">
+    El aviso trae solo el id. Con [Ver una solicitud](/api-reference/inscripciones/ver-una-solicitud) tenés todo lo demás.
+  </Step>
+  <Step title="Cada tanto, recorré lo que cambió">
+    Por si tu servidor estuvo caído: listá las solicitudes con `updatedSince` igual al `updatedAt` más reciente que guardaste.
+  </Step>
+</Steps>
+
+## Las inscripciones de la cuenta
+
+```javascript
+const res = await fetch('https://api.fint.app/api/v1/enrollment', {
+  headers: { 'x-api-key': process.env.FINT_API_KEY },
+});
+const { data } = await res.json();
+// [{ id: 5, name: 'Inscripciones Carreras 2027', type: 'new_students', archived: false, ... },
+//  { id: 11, name: 'Confirmación de vacante 2027', type: 'existing_students', ... }]
+```
+
+`type` dice para quién es: `new_students` (alumnos nuevos, con link público), `existing_students` (alumnos actuales, desde su portal) o `attendees` (asistentes de un evento).
+
+## Las solicitudes de una inscripción
+
+```javascript
+const url = new URL('https://api.fint.app/api/v1/enrollment/5/applications');
+url.searchParams.set('updatedSince', ultimaSincronizacion); // ISO 8601, por ejemplo 2026-12-21T15:00:00Z
+url.searchParams.set('statuses', 'awaiting_approval,enrolled'); // opcional
+url.searchParams.set('limit', '100');
+
+const { data, hasNextPage } = await (await fetch(url, { headers: { 'x-api-key': process.env.FINT_API_KEY } })).json();
+```
+
+- Vienen ordenadas por fecha de modificación, de la más vieja a la más nueva, así una página nunca se saltea cambios.
+- `updatedSince` incluye ese segundo: las fechas se guardan al segundo.
+- Paginado con `page` (desde 0) y `limit` (hasta 500).
+- Cada fila trae `status`, el paso que se está esperando (`step`), el `contactId` del alumno y el `chargeInvoiceId` de su cobro.
+
+Los estados posibles:
+
+- `in_progress`: completando los formularios
+- `awaiting_payment`: falta el pago
+- `awaiting_approval`: espera que la institución la apruebe
+- `enrolled`: inscripto
+- `rejected`: rechazado
+- `withdrawn`: baja
+- `expired`: venció el pago (solo pasa cuando la respuesta le reservaba un lugar con cupo)
+
+## Una solicitud completa
+
+```javascript
+const solicitud = await (await fetch('https://api.fint.app/api/v1/enrollment/applications/4821', {
+  headers: { 'x-api-key': process.env.FINT_API_KEY },
+})).json();
+```
+
+```json
+{
+  "id": 4821,
+  "enrollmentId": 5,
+  "enrollmentName": "Inscripciones Carreras 2027",
+  "status": "awaiting_payment",
+  "step": { "id": "matricula", "type": "charge", "title": null },
+  "student": { "id": 9120, "name": "Martina", "lastName": "Gómez", "documentNumber": "40111222", "email": "martina@example.com" },
+  "responsible": { "id": 7301, "name": "Martina", "lastName": "Gómez", "documentNumber": "40111222" },
+  "forms": [
+    {
+      "stepId": "paso1",
+      "title": "Paso 1 · Elegí tu carrera y completá tus datos",
+      "answers": [
+        { "fieldId": "career", "label": "¿En qué carrera querés inscribirte?", "type": "select", "value": "Carrera de Liderazgo", "text": "Carrera de Liderazgo" },
+        { "fieldId": "letter", "label": "Autorización pastoral", "type": "file", "value": "https://…/autorizacion-pastoral.pdf", "text": "https://…/autorizacion-pastoral.pdf" }
+      ]
+    }
+  ],
+  "charge": { "invoiceId": 88812, "status": "PENDING", "totalAmount": "85000.00", "totalPending": "85000.00", "currency": "ARS" }
+}
+```
+
+- **forms**: cada formulario que respondió, con las preguntas que le tocaron (las condicionales que no se le mostraron no vienen). `value` es la respuesta tal como se guardó y `text`, lista para mostrar. Un archivo es su URL de descarga.
+- **step**: el paso que se está esperando; vacío si la solicitud terminó.
+- **charge**: la orden del cobro de la inscripción. `status` es `PAID` cuando se pagó; el detalle está en [Obtener factura](/api-reference/facturas/obtener-una-factura-por-id).
+
+<Info>
+  La solicitud no incluye los links personales del alumno (el de su solicitud y el de su portal): dan acceso a sus datos y a pagar, y no salen de Fint.
+</Info>
+
+## Los contactos que cambiaron
+
+Para mantener al día a los alumnos sin recorrerlos todos, [Obtener contactos paginados](/api-reference/contactos/obtener-contactos-paginados) acepta `updatedSince`:
+
+```bash
+curl "https://api.fint.app/api/v1/contact?updatedSince=2026-12-21T15:00:00Z&limit=500" \
+  -H "x-api-key: TU_API_KEY"
+```
+
+Trae los contactos creados o modificados desde esa fecha y hora, ordenados por `updatedAt`. Cuentan como modificación también los cambios de **etiquetas**, **ítems** y **campos personalizados**, que es donde suele estar la carrera del alumno.
+
+`startDate` y `endDate`, en cambio, filtran por **fecha de alta** (días completos).
+
+## Límites de uso
+
+Pedimos no pasar de **300 consultas por minuto** por API key. Si tu servidor recibe muchos `401` seguidos (por ejemplo, una key mal cargada), Fint bloquea esa IP por 15 minutos.
+
+<CardGroup cols={3}>
+  <Card title="Tipos de eventos" icon="bell" href="/developers/webhooks/4_events">
+    Los avisos de inscripciones
+  </Card>
+  <Card title="Verificar la firma" icon="shield-check" href="/developers/webhooks/5_security">
+    Header Fint-Signature
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/inscripciones/listar-inscripciones">
+    Endpoints de inscripciones
+  </Card>
+</CardGroup>

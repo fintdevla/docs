@@ -14,9 +14,13 @@ description: 'API keys y webhooks para conectar Fint con otro sistema'
   <Tab title="Webhooks">
     Un webhook avisa a una URL cuando ocurre un evento en Fint.
 
-    **Crear webhook** (o **Crear**, si todavía no hay ninguno) abre **Nuevo Webhook**: cargás la **Endpoint URL** y elegís los **Eventos**. Hay dos: **Pago creado** (`payment.created`, cuando un cobro queda acreditado) y **Cambio estado contacto** (`contact.status`, cuando cambia la condición o el estado del estudiante). Puede quedar **Activo** o **Pausado**. Los reintentos salen solos. El historial de cada entrega se consulta por [API](/api-reference/webhook/obtener-lista-de-registros-de-webhook), no desde esta pantalla.
+    **Crear webhook** (o **Crear**, si todavía no hay ninguno) abre **Nuevo Webhook**: cargás la **Endpoint URL** y elegís los **Eventos**: **Pago creado** (`payment.created`, cuando un cobro queda acreditado), **Cambio estado contacto** (`contact.status`, cuando cambia la condición o el estado del estudiante) y tres de [inscripciones](/developers/inscripciones/sincronizar): **Solicitud de inscripción creada**, **Cambio de estado de una solicitud** y **Solicitud de inscripción terminada**. Puede quedar **Activo** o **Pausado**. Los reintentos salen solos. El historial de cada entrega se consulta por [API](/api-reference/webhook/obtener-lista-de-registros-de-webhook), no desde esta pantalla.
 
     <img src="/docs/images/configuracion/desarrolladores-webhooks.png" alt="Pestaña Webhooks" />
+
+    Cada aviso va firmado. En el menú del webhook, **Secreto de firma** muestra el secreto que el otro sistema usa para [comprobar que el aviso viene de Fint](/developers/webhooks/5_security): el ojo lo muestra, el botón de al lado lo copia y **Generar uno nuevo** lo reemplaza (el anterior deja de valer).
+
+    <img src="/docs/images/configuracion/desarrolladores-webhook-secreto.png" alt="Secreto de firma de un webhook" />
   </Tab>
 </Tabs>
 

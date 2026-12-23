@@ -1,7 +1,113 @@
 ---
-title: Verificar solicitudes webhooks
-
+title: 'Verificar solicitudes webhooks'
+description: 'Cómo comprobar que un aviso viene de Fint'
 ---
 
+Cada aviso que manda Fint va firmado con un secreto propio de ese webhook. Antes de procesarlo, tu servidor recalcula la firma y la compara con la que llegó: si no coinciden, el aviso no viene de Fint o alguien lo modificó en el camino.
 
-<Note>En proceso de construcción.</Note>
+## El header `Fint-Signature`
+
+```http
+POST /fint/webhooks HTTP/1.1
+Content-Type: application/json
+Fint-Signature: t=1766336400,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+```
+
+- **t**: el momento en que se firmó, en segundos (epoch).
+- **v1**: la firma, `HMAC-SHA256` en hexadecimal de `"<t>.<body>"` con el secreto del webhook.
+
+`<body>` es el cuerpo **tal como llegó**, sin parsear: si lo convertís a JSON y lo volvés a serializar, la firma ya no coincide. Cada reintento se firma de nuevo, con su propio `t`.
+
+## Dónde está el secreto
+
+En [Configuración → Desarrolladores → Webhooks](https://admin.fint.app/settings/developers/webhooks), en el menú del webhook, **Secreto de firma**. Empieza con `whsec_`.
+
+<img src="/docs/images/configuracion/desarrolladores-webhook-secreto.png" alt="Secreto de firma de un webhook" />
+
+También se lee por API con [Obtener el secreto de firma](/api-reference/webhook/obtener-el-secreto-de-firma). **Generar uno nuevo** (o [Generar un secreto nuevo](/api-reference/webhook/generar-un-secreto-nuevo) por API) lo reemplaza: desde ese momento los avisos salen firmados con el nuevo y el anterior deja de valer.
+
+<Warning>
+  Guardá el secreto como cualquier credencial: en una variable de entorno de tu servidor, nunca en el código ni en el navegador.
+</Warning>
+
+## Cómo verificar
+
+1. Separá `t` y `v1` del header.
+2. Calculá `HMAC-SHA256(secreto, t + "." + body)` en hexadecimal.
+3. Compará con `v1` en tiempo constante.
+4. Rechazá el aviso si `t` tiene más de 5 minutos de diferencia con tu reloj: así un aviso viejo interceptado no se puede volver a mandar.
+
+<CodeGroup>
+```javascript Node.js (Express)
+import crypto from 'node:crypto';
+import express from 'express';
+
+const app = express();
+const SECRET = process.env.FINT_WEBHOOK_SECRET;
+
+// express.raw: hace falta el body sin parsear.
+app.post('/fint/webhooks', express.raw({ type: 'application/json' }), (req, res) => {
+  const header = req.get('Fint-Signature') ?? '';
+  const { t, v1 } = Object.fromEntries(header.split(',').map(part => part.split('=')));
+  const expected = crypto.createHmac('sha256', SECRET).update(`${t}.${req.body}`).digest('hex');
+
+  const valid = v1 && v1.length === expected.length
+    && crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected))
+    && Math.abs(Date.now() / 1000 - Number(t)) < 300;
+  if (!valid) return res.status(400).send('Firma inválida');
+
+  const webhook = JSON.parse(req.body);
+  // ...procesar webhook.event y webhook.data
+  res.sendStatus(200);
+});
+```
+
+```python Python (Flask)
+import hashlib, hmac, os, time
+from flask import Flask, request, abort
+
+app = Flask(__name__)
+SECRET = os.environ['FINT_WEBHOOK_SECRET'].encode()
+
+@app.post('/fint/webhooks')
+def fint_webhook():
+    header = request.headers.get('Fint-Signature', '')
+    parts = dict(part.split('=', 1) for part in header.split(',') if '=' in part)
+    body = request.get_data()  # bytes, sin parsear
+    expected = hmac.new(SECRET, f"{parts.get('t')}.".encode() + body, hashlib.sha256).hexdigest()
+
+    if not hmac.compare_digest(parts.get('v1', ''), expected) or abs(time.time() - int(parts.get('t', 0))) > 300:
+        abort(400)
+
+    webhook = request.get_json()
+    # ...procesar webhook['event'] y webhook['data']
+    return '', 200
+```
+
+```php PHP
+<?php
+$secret = getenv('FINT_WEBHOOK_SECRET');
+$body = file_get_contents('php://input'); // sin parsear
+parse_str(str_replace(',', '&', $_SERVER['HTTP_FINT_SIGNATURE'] ?? ''), $parts);
+
+$expected = hash_hmac('sha256', ($parts['t'] ?? '') . '.' . $body, $secret);
+if (!hash_equals($expected, $parts['v1'] ?? '') || abs(time() - (int) ($parts['t'] ?? 0)) > 300) {
+    http_response_code(400);
+    exit('Firma inválida');
+}
+
+$webhook = json_decode($body, true);
+// ...procesar $webhook['event'] y $webhook['data']
+http_response_code(200);
+```
+</CodeGroup>
+
+## Para probarlo
+
+Con el secreto y un aviso que te haya llegado, podés comprobar tu código a mano:
+
+```bash
+echo -n "1766336400.$(cat aviso.json)" | openssl dgst -sha256 -hmac "whsec_..."
+```
+
+El resultado tiene que ser igual al `v1` del header de ese aviso.
