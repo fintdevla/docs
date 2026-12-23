@@ -17,9 +17,13 @@ Todo se autentica con tu [API key](/developers/introduction) en el header `x-api
     El aviso trae solo el id. Con [Ver una solicitud](/api-reference/inscripciones/ver-una-solicitud) tenés todo lo demás.
   </Step>
   <Step title="Cada tanto, recorré lo que cambió">
-    Por si tu servidor estuvo caído: listá las solicitudes con `updatedSince` igual al `updatedAt` más reciente que guardaste.
+    Como red de seguridad: listá las solicitudes con `updatedSince` igual al `updatedAt` más reciente que guardaste.
   </Step>
 </Steps>
+
+<Info>
+  Si tu servidor está caído o no responde con un 2xx, no perdés el aviso: Fint lo reintenta hasta 7 veces, durante casi tres días ([reintentos](/developers/webhooks/2_configuration_and_handling)). Por eso te puede llegar el mismo aviso más de una vez, y tarde. Pedí siempre la solicitud actualizada en vez de confiar en el orden de llegada. El recorrido con `updatedSince` solo hace falta si tu servidor estuvo caído más que eso o si cambiaste la URL del webhook.
+</Info>
 
 ## Las inscripciones de la cuenta
 
@@ -111,10 +115,6 @@ curl "https://api.fint.app/api/v1/contact?updatedSince=2026-12-21T15:00:00Z&limi
 Trae los contactos creados o modificados desde esa fecha y hora, ordenados por `updatedAt`. Cuentan como modificación también los cambios de **etiquetas**, **ítems** y **campos personalizados**, que es donde suele estar la carrera del alumno.
 
 `startDate` y `endDate`, en cambio, filtran por **fecha de alta** (días completos).
-
-## Límites de uso
-
-Pedimos no pasar de **300 consultas por minuto** por API key. Si tu servidor recibe muchos `401` seguidos (por ejemplo, una key mal cargada), Fint bloquea esa IP por 15 minutos.
 
 <CardGroup cols={3}>
   <Card title="Tipos de eventos" icon="bell" href="/developers/webhooks/4_events">
