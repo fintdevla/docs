@@ -17,9 +17,13 @@ Todo se autentica con tu [API key](/developers/introduction) en el header `x-api
     El aviso trae solo el id. Con [Ver una solicitud](/api-reference/inscripciones/ver-una-solicitud) tenés todo lo demás.
   </Step>
   <Step title="Cada tanto, recorré lo que cambió">
-    Por si tu servidor estuvo caído: listá las solicitudes con `updatedSince` igual al `updatedAt` más reciente que guardaste.
+    Como red de seguridad: listá las solicitudes con `updatedSince` igual al `updatedAt` más reciente que guardaste.
   </Step>
 </Steps>
+
+<Info>
+  Si tu servidor está caído o no responde con un 2xx, no perdés el aviso: Fint lo reintenta hasta 7 veces, durante casi tres días ([reintentos](/developers/webhooks/2_configuration_and_handling)). Por eso te puede llegar el mismo aviso más de una vez, y tarde. Pedí siempre la solicitud actualizada en vez de confiar en el orden de llegada. El recorrido con `updatedSince` solo hace falta si tu servidor estuvo caído más que eso o si cambiaste la URL del webhook.
+</Info>
 
 ## Las inscripciones de la cuenta
 
