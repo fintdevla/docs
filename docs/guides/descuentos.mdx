@@ -14,7 +14,7 @@ El tipo del descuento determina dónde se usa. Elegilo antes de configurar su al
     Se asigna a clientes y se evalúa cuando generás sus órdenes en una liquidación.
   </Card>
   <Card title="Venta online" icon="cash-register">
-    Queda disponible como descuento guardado para usar durante una venta en el Punto de Venta.
+    Funciona como un código que el comprador escribe en un link de pago, y como descuento guardado en el Punto de Venta.
   </Card>
   <Card title="Eventos" icon="ticket">
     Funciona como un código que el comprador ingresa en el checkout del evento.
@@ -22,7 +22,7 @@ El tipo del descuento determina dónde se usa. Elegilo antes de configurar su al
 </CardGroup>
 
 <Info>
-  Cada tipo sirve en un solo canal. Un descuento de Venta online se aplica en el Punto de Venta; el código para el checkout de un evento es un descuento de Eventos.
+  El código de un evento es un descuento de **Eventos** y el de un link de pago es uno de **Venta online**. Un código de un tipo no funciona en el otro.
 </Info>
 
 ## Dónde está el stock
@@ -32,7 +32,7 @@ Sin stock **no se vende y el descuento no se aplica**. El número 0 no significa
 | Qué | Dónde se carga | Qué corta cuando llega a 0 |
 | --- | --- | --- |
 | Producto de Venta online | **Items →** el producto | No entra al POS ni al link |
-| Descuento de Venta online | **Items → Descuentos** (tipo Venta online) | No se puede usar en el POS |
+| Descuento de Venta online | **Items → Descuentos** (tipo Venta online) | No se puede usar en el POS ni con su código en un link |
 | Entrada de eventos | **Items →** el tipo de entrada, o al crearla en el evento | No se vende en la página ni en el alta manual |
 | Cupón de eventos | **Items → Descuentos** (tipo Eventos) | El código no se aplica en el checkout |
 | Combo | Eventos → combo | No tiene stock propio. Descuenta el de cada tipo incluido |
@@ -55,7 +55,7 @@ El stock de un descuento se ve y se ajusta al abrirlo: **Stock disponible**, **E
     En **Condiciones**, un **Monto Fijo** se aplica **Siempre**, **Si la orden incluye ciertos items** o **Si la orden NO incluye ciertos items**. Un **Porcentaje** se calcula sobre **Todos los items**, **Algunos items** o **Todos los items excepto algunos**.
   </Step>
   <Step title="Completá el canal">
-    Configurá clientes y vigencia para Liquidación, stock para Venta online o código y restricciones para Eventos.
+    Configurá clientes y vigencia para Liquidación, stock y código para Venta online, o código y restricciones para Eventos.
   </Step>
   <Step title="Guardá">
     Usá **Guardar** para dejarlo activo o **Guardar como borrador** para revisarlo después.
@@ -103,7 +103,13 @@ Podés asignar **más de una beca** a la misma cuota. Cada porcentaje se calcula
 
 ## Descuento de Venta online
 
-Este tipo crea un beneficio guardado para el Punto de Venta. Dejalo activo y con stock disponible para poder aplicarlo durante una venta.
+Este tipo crea un beneficio para el Punto de Venta y para los links de pago. Dejalo activo y con stock disponible para poder aplicarlo.
+
+### Usarlo como código en un link de pago
+
+Completá el **Código de cupón** (único en la organización), dejá la vigencia en **pago único** y agregá el descuento en la sección **Descuentos** del link. Cada compra gasta un uso del stock. Los pasos, qué ve el comprador y qué pasa en una suscripción están en [Ofrecer un código de descuento](/docs/guides/links-pago#ofrecer-un-código-de-descuento).
+
+### Pedir una cantidad mínima
 
 Con **Requerir una cantidad mínima de productos** podés exigir una **Cantidad mínima** y decidir qué productos cuentan para alcanzarla. Las condiciones del descuento se configuran por separado. (La misma opción existe en los cupones de Eventos: cada entrada o combo cuenta como uno.)
 
@@ -143,9 +149,12 @@ La importación no configura clientes, condiciones ni códigos. Revisá cada des
 
 ## Próximos pasos
 
-<CardGroup cols={3}>
+<CardGroup cols={2}>
   <Card title="Items para liquidaciones" icon="layer-group" href="/docs/guides/items-liquidaciones">
     Prepará los conceptos sobre los que se aplican las becas.
+  </Card>
+  <Card title="Código en un link de pago" icon="link" href="/docs/guides/links-pago#ofrecer-un-código-de-descuento">
+    Compartí un código para que paguen menos online.
   </Card>
   <Card title="Descuentos en POS" icon="cash-register" href="/docs/guides/pos-descuentos">
     Aplicá beneficios guardados y manuales durante una venta.
