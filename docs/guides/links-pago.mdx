@@ -73,6 +73,9 @@ El formulario tiene el contenido a la izquierda y una **vista previa** a la dere
       <img src="/docs/images/links-pago/crear-articulos.png" alt="Selector de artículos para el link, con Buzo institucional 2027 y Remera institucional 2027 entre las opciones de Colegio Modelo" />
     </Frame>
   </Step>
+  <Step title="Descuentos">
+    Con **+ Agregar descuento** elegís qué códigos acepta este link. Es opcional: sin descuentos, el comprador no ve ningún campo para escribir un código. El recorrido completo está en [Ofrecer un código de descuento](#ofrecer-un-código-de-descuento).
+  </Step>
   <Step title="Cobro, si tu procesador lo permite">
     La sección **Cobro** aparece cuando la organización usa **Stripe** o **Mercado Pago**. El interruptor **Debitar automáticamente todos los meses** intenta el débito solo. Sin débito automático, cada ciclo genera su [orden](/docs/guides/solicitudes-pago) y la persona la paga desde el portal.
 
@@ -100,6 +103,78 @@ El formulario tiene el contenido a la izquierda y una **vista previa** a la dere
 <Warning>
   Completá la descripción con al menos tres caracteres antes de publicar.
 </Warning>
+
+## Ofrecer un código de descuento
+
+Sirve para un precio de lanzamiento, un beneficio para hermanos o una beca. Vos compartís el código y el comprador lo escribe antes de pagar.
+
+<Steps>
+  <Step title="Creá el descuento">
+    En **Items → Descuentos**, creá un descuento de **Venta online** y completá el **Código de cupón**. En **Stock disponible** poné cuántas veces se puede usar. Dejá la vigencia en **pago único**.
+
+    <Frame>
+      <img src="/docs/images/links-pago/descuento-con-codigo.png" alt="Descuento Bienvenida 2027 de Venta online, del 20 por ciento, con 50 usos en Stock disponible y el código de cupón UNIFORME20" />
+    </Frame>
+  </Step>
+  <Step title="Sumalo al link">
+    En el editor del link, buscá la sección **Descuentos** y usá **+ Agregar descuento**. El código funciona solo en los links donde lo agregás. Podés sumar varios.
+
+    <Frame>
+      <img src="/docs/images/links-pago/descuentos.png" alt="Editor del link Tienda del uniforme con dos descuentos agregados: Bienvenida 2027 con el código UNIFORME20 del 20 por ciento y Beca completa con el código BECA2027 del 100 por ciento" />
+    </Frame>
+
+    Si un descuento aparece apagado en el selector, debajo dice qué le falta: *No tiene código de cupón* o *Tiene que ser de pago único*.
+  </Step>
+  <Step title="Compartí el código">
+    Después de elegir el artículo, el comprador toca **Aplicar código de descuento**, lo escribe y ve el total nuevo antes de pagar. Da igual si lo escribe en mayúsculas o en minúsculas.
+
+    <Frame>
+      <img src="/docs/images/links-pago/codigo-checkout.png" alt="Checkout de la Remera institucional de 24.000 pesos con el descuento Bienvenida 2027 de 4.800 pesos aplicado y un total a pagar de 19.200 pesos" />
+    </Frame>
+  </Step>
+</Steps>
+
+La orden queda con el artículo a su precio y el descuento en un renglón aparte, así después sabés qué código usó cada persona.
+
+### Cuántas veces se puede usar
+
+Cada compra que usa el código descuenta **uno** del stock del descuento. Cuando llega a **0**, el código deja de funcionar y el editor del link te avisa: *Sin usos disponibles*. Para habilitar más, sumale stock.
+
+- Escribir el código para ver el precio no gasta un uso. Se gasta al confirmar la compra.
+- Si el pago con tarjeta se rechaza, el uso vuelve.
+- Si la persona deja la orden sin pagar, el uso **no** vuelve: la orden sigue pendiente con el precio rebajado y todavía la puede pagar.
+
+<Info>
+  El stock es del descuento, no del link. Si agregás el mismo descuento a dos links o lo usás en el [Punto de Venta](/docs/guides/pos-descuentos), todos comparten los mismos usos.
+</Info>
+
+### En una suscripción, solo el primer pago
+
+Si el artículo se cobra todos los meses o todos los años, el código rebaja el **primer pago**. Los siguientes salen al precio completo, y el comprador lo ve antes de confirmar.
+
+Con **Debitar automáticamente todos los meses** prendido, el campo del código no aparece en los artículos recurrentes, porque el débito cobra siempre el mismo monto.
+
+### Un código del 100%
+
+Si el total queda en **$0**, no se pide medio de pago: la persona completa sus datos, toca **Confirmar** y la orden queda **Bonificada**. Como no hay un pago, no salen los emails de confirmación de pago ni el de *Información de tu compra*. Si necesita alguna indicación, ponela en el **texto al finalizar el proceso**.
+
+<Warning>
+  Un curso de **Teachable** no se puede dejar en $0 con un código: el acceso se habilita cuando entra el pago. Para esos cursos usá un descuento menor al 100%.
+</Warning>
+
+### Si el código no funciona
+
+<AccordionGroup>
+  <Accordion title="«El código de descuento no es válido»">
+    No existe, está en **Borrador** o no lo agregaste a ese link. El mensaje es el mismo en los tres casos para que nadie averigüe códigos probando.
+  </Accordion>
+  <Accordion title="«Este código de descuento ya no tiene usos disponibles»">
+    El stock del descuento llegó a 0. Sumale stock en **Items → Descuentos**.
+  </Accordion>
+  <Accordion title="«Este código no aplica al artículo elegido»">
+    En **Condiciones**, el descuento vale solo para algunos items y el que eligió la persona no está entre ellos.
+  </Accordion>
+</AccordionGroup>
 
 ## Listado y estados
 
@@ -146,6 +221,8 @@ Después de **Continuar**, la persona completa sus datos de contacto y paga con 
 2. Se genera una [orden](/docs/guides/solicitudes-pago) y, si el cobro se confirma, un [pago](/docs/guides/pagos).
 3. Si el artículo era recurrente, también queda una [suscripción](/docs/guides/suscripciones).
 
+Si usó un [código de descuento](#ofrecer-un-código-de-descuento), la orden sale con el total rebajado.
+
 Esta guía no recorre el checkout con procesador real. Si eligieron **transferencia** o un **cupón offline**, sí se puede mostrar el mail que reciben para terminar el pago:
 
 <img src="/docs/images/emails/finish-payment-transfer.png" alt="Mail con CVU, alias COLEGIO.MODELO y el monto a transferir a Colegio Modelo" />
@@ -186,6 +263,15 @@ Algunas formas típicas de combinar las piezas de esta guía. Cada caso indica q
 
     El comprador paga online y le llega el email con las instrucciones de retiro, sin que nadie lo persiga. Es el email que se ve más arriba, en [el email con la información de la compra](#el-email-con-la-informaci%C3%B3n-de-la-compra).
   </Accordion>
+  <Accordion title="Precio especial para algunas familias">
+    El colegio quiere que las familias con hermanos paguen menos el uniforme, sin armar otra página ni publicar otro precio.
+
+    1. Creá un descuento de **Venta online** del 20% con el código `HERMANOS20` y un stock igual a la cantidad de familias.
+    2. Agregalo en **Descuentos** del link de la tienda.
+    3. Mandales el código solo a esas familias, por ejemplo con un [mensaje](/docs/guides/mensajeria).
+
+    El resto ve la misma página y paga el precio de siempre.
+  </Accordion>
   <Accordion title="Taller mensual con inscripción abierta">
     Un taller que se cobra todos los meses: un item **recurrente** con N ciclos de cobro.
 
@@ -212,9 +298,12 @@ Algunas formas típicas de combinar las piezas de esta guía. Cada caso indica q
 
 ## Próximos pasos
 
-<CardGroup cols={3}>
+<CardGroup cols={2}>
   <Card title="Venta online" icon="tags" href="/docs/guides/items-venta-online-stock">
     Creá los artículos que el link va a ofrecer
+  </Card>
+  <Card title="Descuentos" icon="percent" href="/docs/guides/descuentos">
+    Armá los códigos: valor, condiciones y cantidad de usos
   </Card>
   <Card title="Suscripciones" icon="repeat" href="/docs/guides/suscripciones">
     Seguimiento cuando el item es recurrente
