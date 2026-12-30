@@ -7,4 +7,4 @@ npm i -g mint
 mint dev
 ```
 
-Cómo está organizada y cómo se escribe: [AGENTS.md](AGENTS.md). Lo que se mergea a `main` se publica solo.
+Qué saber antes de editar: [AGENTS.md](AGENTS.md). Lo que se mergea a `main` se publica solo.
