@@ -20,4 +20,4 @@ mint dev              # http://localhost:3000
 mint broken-links     # hay links rotos viejos: fijate en las páginas que tocaste
 ```
 
-Mergear a `main` publica. No mergees sin que te lo pidan.
+Mergear a `main` publica.
